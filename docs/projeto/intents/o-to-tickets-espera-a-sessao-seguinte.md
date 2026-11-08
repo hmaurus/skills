@@ -75,6 +75,30 @@ implementação. O `/clear` vem só no fim, antes da sessão de implementação.
 frase do passo 4 do `criar-spec`, e as regras do Matt continuam num lugar só. Copiar as regras
 para o `criar-spec` seria ter dois mecanismos para a mesma coisa.
 
+## Segundo caso: o agente erra o caminho sem a regra escrita (2026-11-08)
+
+Noutra entrevista longa pelo `grill-with-docs`, no mesmo projeto privado, o `criar-spec` gravou a
+spec com a sugestão `to-tickets`. O agente tropeçou de três formas que a mudança proposta evitaria:
+
+- **Mandou fatiar depois do `/clear`.** Leu o "Entrevista longa → sugerir limpar a sessão" do
+  passo 4 como se valesse também para o `/to-tickets`, e entregou a ordem `/clear` →
+  `/to-tickets` → `/implement-spec`. O usuário vinha fatiando na sessão da entrevista, com bom
+  resultado, e perguntou se a regra era do Matt. Não é: o agente atribuiu ao Matt uma regra do
+  passo 4, e a frase do `/clear` precisa separar o fatiamento da implementação (primeiro item de
+  "Em aberto").
+- **Atalhou o `implementar-spec`.** Perguntou ele mesmo o caminho e a autonomia, logo depois de
+  gravar a spec, e entregou o `/to-tickets` e o `/implement-spec` sem invocar o
+  `/aicf:implementar-spec`. Pulou assim o passo 2 (leitura dos arquivos e pergunta de
+  complexidade) e o `matt.md` (medir o grafo, escolher a forma). O risco da tabela acima já
+  aparece na prática, sem que ninguém mova regra nenhuma: o agente pega o caminho curto porque o
+  passo 4 manda limpar a sessão e o comando de implementação parece o próximo passo.
+- **Ofereceu fazer o que só o usuário pode.** Na pergunta do caminho, a opção do Matt dizia que o
+  agente "gera os tickets agora", mas o `/to-tickets` tem `disable-model-invocation: true`
+  (`grep -c 'disable-model-invocation: true'
+  ~/.claude/plugins/cache/mattpocock/mattpocock-skills/1.3.2/skills/engineering/to-tickets/SKILL.md`
+  → 1). O agente corrigiu na mensagem seguinte. A pergunta do caminho deveria dizer, em cada
+  opção, quais comandos o usuário digita.
+
 ## Em aberto para a entrevista
 
 - **A frase do `/clear`:** o passo 4 do `criar-spec` diz para limpar a sessão antes da
