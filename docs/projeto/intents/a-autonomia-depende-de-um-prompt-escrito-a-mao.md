@@ -89,6 +89,15 @@ Na entrevista:
   muda a *escolha* do caminho e registra o resto que a execução autônoma deixa (shells e
   subagentes abertos). Esta trata do *contrato* da execução depois de escolhido o caminho.
   Entrevistar as duas juntas pode ser o mais simples.
+- **Quem depende desta:** a intent [Uma sessão central não tem apoio do
+  aicf](../intents/uma-sessao-central-nao-tem-apoio-do-aicf.md) usa este contrato nas sessões que a
+  central abre, e propõe gravar o alcance da autonomia na linha `Processo` da spec, quando o usuário
+  a aprova.
+- **O projeto de origem já escreveu a área dele** (visto em 2026-12-29): um arquivo de referência,
+  com as seções decidir, parar, publicar, esperas e restos, e relatório final, e um resumo de poucas
+  linhas no `CLAUDE.md` que aponta para ele. Mesmo assim, o pedido de duas execuções autônomas
+  daquele dia repetiu à mão a autorização, os limites, a convivência entre as sessões e o formato do
+  relatório.
 
 ## O histórico do projeto de origem
 
