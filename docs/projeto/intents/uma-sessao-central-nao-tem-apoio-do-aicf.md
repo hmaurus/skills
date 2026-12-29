@@ -97,6 +97,10 @@ Hoje a pasta `specs/` não basta como sinal: o `criar-spec` grava a spec e só d
 usuário (`grep -c 'pedir revisão antes de considerar fechada' skills/criar-spec/SKILL.md` → 1, na
 0.45.0). Um arquivo ali pode ser rascunho.
 
+**O usuário questionou o campo da aprovação** (2026-12-29), e a recomendação passou a ser não criá-lo:
+ver a pergunta 3. Se ela for confirmada, onde este texto diz "grava a aprovação", leia-se o commit da
+spec em `specs/`, e o campo `aprovada` sai do exemplo acima. O `depois de` não muda.
+
 ### Paralelo ou sequência
 
 A central compara o item "Arquivos e interfaces" das duas specs. **Vão em sequência** quando
@@ -225,8 +229,20 @@ As outras seis seguem abertas.
    perguntar a cada spec. O usuário diz quando quiser diferente. **Falta decidir** onde esse padrão
    fica escrito, já que é a escolha deste usuário e não a de todo mundo que instala o aicf: a área do
    projeto que a intent da autonomia propõe é a candidata.
-3. **Os dois campos na linha `Processo` bastam?** A alternativa é um estado novo no registro (pasta
-   ou label "aprovada"). Recomendação: os campos.
+3. **A aprovação precisa de um campo na spec?** O usuário questionou em 2026-12-29: "Para que
+   'aprovação gravada na spec' ? Toda spec não já significa que ta aprovada para implementação?"
+   **Recomendação, ainda não decidida por ele:** seguir essa leitura. Spec com commit em `specs/` é
+   spec aprovada, e o `criar-spec` só faz o commit depois do ok do usuário. Não há campo nem estado
+   novo. Como a autonomia já tem padrão (pergunta 2), a spec só diz o alcance quando ele pedir algo
+   diferente. O `GLOSSARY.md` já define a spec assim: "É o que a implementação consome"
+   (`grep -A3 '^\*\*Spec\*\*' GLOSSARY.md`). A regra precisa resolver:
+   - **O rascunho sem commit numa pasta que outras sessões usam.** Outra sessão pode ler o arquivo em
+     `specs/` como spec pronta, ou levá-lo junto num `git add` da pasta inteira.
+   - **O modo issue, que não tem commit.** Lá o sinal teria de ser o label `aicf:spec`.
+   - **Uma saída a avaliar, que cobre os dois:** a demanda só muda de estado no ok. Até lá, continua
+     em `intents/`, ou com o label `aicf:intent`, e o texto da spec é mostrado ao usuário fora do
+     registro. No ok, o `git mv` para `specs/` e o commit saem juntos, ou o corpo e o label da issue
+     mudam juntos.
 4. **A lista do que sempre para** está certa? Falta ou sobra algum item?
 5. **A central fica no plugin privado?** Ou o usuário quer uma `/aicf:central` pública desde já.
 6. **Com autonomia, o caminho do Matt é opção?** _Respondida em 2026-12-29:_ sim, para a spec grande
