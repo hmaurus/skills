@@ -97,9 +97,9 @@ Hoje a pasta `specs/` não basta como sinal: o `criar-spec` grava a spec e só d
 usuário (`grep -c 'pedir revisão antes de considerar fechada' skills/criar-spec/SKILL.md` → 1, na
 0.45.0). Um arquivo ali pode ser rascunho.
 
-**O usuário questionou o campo da aprovação** (2026-12-29), e a recomendação passou a ser não criá-lo:
-ver a pergunta 3. Se ela for confirmada, onde este texto diz "grava a aprovação", leia-se o commit da
-spec em `specs/`, e o campo `aprovada` sai do exemplo acima. O `depois de` não muda.
+**Decidido pelo usuário em 2026-12-29: spec criada é spec aprovada** (pergunta 3). O campo `aprovada` sai
+do exemplo acima, e onde este texto diz "aprova" ou "grava a aprovação", leia-se: a sessão cria a spec,
+faz commit e push, e avisa a central, sem pedir revisão. O `depois de` não muda.
 
 ### Paralelo ou sequência
 
@@ -222,27 +222,21 @@ O que a prática já mostrou, antes do teste:
 
 Em 2026-12-29 o usuário respondeu às perguntas 2 e 6: "por default, se eu não disser nada os modos
 de implementação serão sempre com autonomia até deploy aicf-direto ou to-tickets + implement-spec".
-As outras seis seguem abertas.
+No mesmo dia respondeu à 3. As outras cinco seguem abertas.
 
 1. **O teste serviu?** Com o resultado das duas implementações, seguir, ajustar ou parar.
 2. **A aprovação vale até onde, por padrão?** _Respondida em 2026-12-29:_ até a produção, sem
    perguntar a cada spec. O usuário diz quando quiser diferente. **Falta decidir** onde esse padrão
    fica escrito, já que é a escolha deste usuário e não a de todo mundo que instala o aicf: a área do
    projeto que a intent da autonomia propõe é a candidata.
-3. **A aprovação precisa de um campo na spec?** O usuário questionou em 2026-12-29: "Para que
-   'aprovação gravada na spec' ? Toda spec não já significa que ta aprovada para implementação?"
-   **Recomendação, ainda não decidida por ele:** seguir essa leitura. Spec com commit em `specs/` é
-   spec aprovada, e o `criar-spec` só faz o commit depois do ok do usuário. Não há campo nem estado
-   novo. Como a autonomia já tem padrão (pergunta 2), a spec só diz o alcance quando ele pedir algo
-   diferente. O `GLOSSARY.md` já define a spec assim: "É o que a implementação consome"
-   (`grep -A3 '^\*\*Spec\*\*' GLOSSARY.md`). A regra precisa resolver:
-   - **O rascunho sem commit numa pasta que outras sessões usam.** Outra sessão pode ler o arquivo em
-     `specs/` como spec pronta, ou levá-lo junto num `git add` da pasta inteira.
-   - **O modo issue, que não tem commit.** Lá o sinal teria de ser o label `aicf:spec`.
-   - **Uma saída a avaliar, que cobre os dois:** a demanda só muda de estado no ok. Até lá, continua
-     em `intents/`, ou com o label `aicf:intent`, e o texto da spec é mostrado ao usuário fora do
-     registro. No ok, o `git mv` para `specs/` e o commit saem juntos, ou o corpo e o label da issue
-     mudam juntos.
+3. **A aprovação precisa de um campo na spec?** _Respondida em 2026-12-29:_ não, nem de um passo de
+   aprovação. "Depois da última pergunta e minha última resposta da entrevista, assim que a spec é
+   criada já pode considerar aprovada e enviado o sinal para você. (eu não costumo ler as specs prontas,
+   eu sempre aprovo) Qualquer coisa eu corrijo depois quando tiver testando o app, e tem dado certo."
+   Com isso, o que a spec decide sem ter sido perguntado chega à produção sem ele ver: a entrevista
+   precisa perguntar tudo o que é dele antes de gravar, e o relatório final lista essas decisões.
+   **Falta decidir** se isso vale para todo mundo que instala o aicf, onde o `criar-spec` hoje pede a
+   revisão, ou só com a autonomia ligada na área do projeto (pergunta 2).
 4. **A lista do que sempre para** está certa? Falta ou sobra algum item?
 5. **A central fica no plugin privado?** Ou o usuário quer uma `/aicf:central` pública desde já.
 6. **Com autonomia, o caminho do Matt é opção?** _Respondida em 2026-12-29:_ sim, para a spec grande
