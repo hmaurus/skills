@@ -7,6 +7,12 @@ description: Implementa uma demanda a partir da spec e conduz o fechamento até 
 
 ## Antes de escrever código
 
+**Autonomia.** Liga-se no pedido ("autônomo até o deploy") ou pela linha
+`**Autonomia:** até a produção`, no `CLAUDE.md` do projeto ou, se ele não tem a linha, no global do
+harness. Ligada: ler [`autonomia.md`](autonomia.md) antes de seguir; ele responde às perguntas deste
+roteiro (caminho, workspace, integração) e diz quando parar. Desligada: esta skill vale como está
+escrita.
+
 1. **Ler a spec inteira.** A linha `**Mídia do registro:**` do `CLAUDE.md` diz qual arquivo de
    [`midia/`](../midia/) seguir — `arquivo.md` ou `issues.md`; sem linha, arquivo. Se `docs/agents/issue-tracker.md` discordar da linha,
    avisar uma vez e seguir a linha; a divergência também tira o Matt das opções do passo 3. A
@@ -21,7 +27,9 @@ description: Implementa uma demanda a partir da spec e conduz o fechamento até 
    duplicação que já existe, ou poria mais um ramo numa condicional que já não se lê. Se ficou,
    simplificá-lo é parte da demanda: refatorar sem mudar comportamento, num commit próprio antes
    do commit da mudança, para a revisão separar o que só reorganiza do que muda o que o código faz.
-3. **Decidir o caminho, com a spec e o código à vista.** Antes de perguntar: se a spec já tem
+3. **Decidir o caminho, com a spec e o código à vista.** Com a autonomia ligada, o caminho sai do
+   tamanho, pelo [`caminhos.md`](caminhos.md), e nada neste passo é pergunta. Com ou sem ela, antes
+   de escolher: se a spec já tem
    tickets do Matt, o caminho já foi escolhido — ler [`matt.md`](matt.md) e seguir, sem perguntar
    o caminho nem entregar o `/to-tickets` de novo. No modo arquivo, são os arquivos que
    `grep -rlF '**Spec:** docs/projeto/specs/<nome>.md' .scratch/*/issues/` acha; no modo issue, as
@@ -67,7 +75,8 @@ description: Implementa uma demanda a partir da spec e conduz o fechamento até 
    rodar a operação "Alinhar o tracker do Matt" da receita da mídia antes de entregar o comando:
    no modo arquivo, é ela que faz cada ticket abrir com a linha `**Spec:**`, e uma sessão nova
    chegar à spec pelo ticket; nos dois modos, ela escreve as regras que o `/implement-spec` lê. O
-   comando: `/to-tickets docs/projeto/specs/<nome>.md`, ou `/to-tickets #<n>` no modo issue — o
+   comando (com a autonomia ligada, a primeira abertura do `matt.md`):
+   `/to-tickets docs/projeto/specs/<nome>.md`, ou `/to-tickets #<n>` no modo issue — o
    ticket remoto já nasce com `## Parent` apontando a issue da spec.
    Terminar um ticket não conclui a demanda: o `/aicf:fechar-demanda` roda quando o último
    termina, ou parcial ao fim de uma sessão que deixa tickets abertos.
@@ -76,7 +85,8 @@ description: Implementa uma demanda a partir da spec e conduz o fechamento até 
    `/implement` e `/implement-spec`.
 
    **Junto do caminho, decidir o workspace.** O default é o da seção `## Git` do `CLAUDE.md`; sem
-   ela, a branch atual. Sair dele é pergunta ao usuário, e o agente propõe quando couber:
+   ela, a branch atual. Sair dele é pergunta ao usuário (com a autonomia ligada, decisão do agente),
+   e o agente propõe quando couber:
    **branch própria** quando vale poder descartar em bloco ou revisar antes de entrar — mais de um
    commit de código, ou área onde erro custa dinheiro ou dado (migration, auth, pagamento);
    **worktree** — outra pasta, com a própria branch — só quando o checkout atual precisa continuar
@@ -88,7 +98,9 @@ description: Implementa uma demanda a partir da spec e conduz o fechamento até 
    decidiu e por quê — seja qual for o caminho, inclusive o de uma coleção, antes de passar a vez.
 
 Se a spec não diz o suficiente para implementar, dizer isso e propor uma rodada de
-`/aicf:criar-spec` — não preencher a lacuna por conta própria.
+`/aicf:criar-spec` — não preencher a lacuna por conta própria. Com a autonomia ligada, a lacuna segue
+o "Decidir" do `autonomia.md`: a técnica se decide, a de comportamento recebe o mínimo e vira
+anotação.
 
 ## Implementar
 
@@ -119,3 +131,6 @@ até o registro. **Não presumir o ritual pela memória desta skill.**
 **Em branch própria ou worktree, integrar antes do relatório:** checks e revisão do fechamento
 rodam na branch; depois, pergunta com opções — merge na branch de origem, PR, ou deixar a branch. O
 commit de fechamento vai onde o código ficou.
+
+**Com a autonomia ligada**, integrar e publicar sem perguntar, em qualquer workspace, pelo "Publicar"
+do `autonomia.md`: depois dos checks e da revisão, antes do relatório.

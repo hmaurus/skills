@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.46.0 — 2026-12-29
+
+- **A autonomia vira uma linha do `CLAUDE.md`.** Com `**Autonomia:** até a produção`, no arquivo do
+  projeto ou no global do harness, o agente vai da spec criada até a publicação e o fechamento sem
+  perguntar. Sem a linha, nada muda. O pedido do usuário vence a linha, e a do projeto vence a
+  global. Antes, quem deixava a implementação rodando sozinha escrevia as regras à mão a cada vez
+  (`git grep -liE 'autônom|autonom' 290c227 -- skills/ | wc -l` → 0).
+  [ADR 0011](docs/adr/0011-a-autonomia-e-uma-linha-do-claude-md.md).
+- **O contrato mora em `skills/implementar-spec/autonomia.md`**, lido pelo `criar-spec`, pelo
+  `implementar-spec` e pelo `fechar-demanda`: o que decidir sem perguntar, os seis casos em que o
+  agente para, a ordem de publicar, as esperas e o que informar no fim. Dúvida sobre o comportamento
+  do produto recebe o mínimo que a spec diz e vira anotação: num projeto privado que consome estas
+  skills, o agente ampliou uma regra que a spec não pedia, e isso só foi notado dias depois. Antes
+  de enviar à branch de produção, o agente olha o que vai junto, e não publica se houver commit de
+  outra demanda inacabada. Tarefa sem spec não ganha autorização para publicar.
+- **O caminho sai do tamanho da demanda**, sem pergunta: `aicf-direto` no que cabe numa sessão, sem
+  o plan mode, que exige aprovação; no que não cabe, o Matt, o Superpowers ou o direto em partes. O
+  `matt.md` ganha as duas aberturas de sessão do Matt: skill de `disable-model-invocation: true` roda
+  quando vem no começo do pedido que abre a sessão. Testado em 2026-12-29 no Claude Code 2.1.358, com
+  uma skill qualquer por `claude --bg` e com o `/to-tickets` por `claude -p`. A abertura com o
+  `/implement-spec` não foi testada: encerra na primeira demanda grande que passar por ela.
+- **O `criar-spec` pergunta uma vez as exceções de cada projeto** e as grava na seção
+  `### Execução autônoma` do `CLAUDE.md`; pergunta também as autorizações que a implementação vai
+  pedir, e faz commit e push da spec, que já vale como aprovada.
+- **O relatório ganha "Decisões tomadas sem o usuário" e "Pendências do usuário"**, sempre escritas
+  com a autonomia ligada, e o fechamento definitivo chega à branch de produção. Com autonomia ou sem,
+  o `fechar-demanda` roda a Verificação da spec quando nenhum passo anterior a rodou: o
+  `/implement-spec` termina sem ela.
+- As esperas usam o SHA completo: `gh run list -c 290c227` sai vazio e com código 0;
+  `gh run list -c $(git rev-parse 290c227)` devolve o run.
+- Conferir: `grep -c '^\*\*Autonomia:\*\*' skills/setup/templates/claude-md.md` → 0, porque o
+  template não decide pelo projeto. Comportamento em aberto até o uso real: a pergunta única das
+  exceções e a gravação sem revisão, que encerram na primeira `/aicf:criar-spec` em sessão nova na
+  `0.46.0`, com a linha ligada, num projeto sem a seção.
+- Projeto que já fez o setup não precisa mudar nada: a linha ligada vence a regra "pergunta com opções
+  nos demais" do `CLAUDE.md` dele.
+
 ## 0.45.0 — 2026-10-25
 
 - **O `criar-spec` invocado direto confere o caminho da entrevista.** Quem digitava

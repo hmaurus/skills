@@ -7,6 +7,35 @@ O Matt tem duas formas de executar os tickets: `/implement`, um ticket por sess�
 `/implement-spec`, o grafo inteiro numa execução, com subagentes em paralelo, cada um na sua
 worktree, juntos numa branch de integração. A forma se escolhe aqui, com o grafo à vista.
 
+## Com a autonomia ligada
+
+O contrato é o [`autonomia.md`](autonomia.md). O que muda neste arquivo:
+
+- **Ninguém aprova a divisão.** O agente aceita a própria e segue; ela aparece no relatório.
+- **A forma é sempre `/implement-spec`**, sem a pergunta. As medidas continuam, para pôr os bloqueios
+  nos tickets.
+- As edições de ticket e o "Alinhar o tracker do Matt" se aplicam sem esperar aceite.
+- **Os tickets e o tracker vão em commit e push** antes do `/implement-spec`: o `/to-tickets` não faz
+  commit.
+- Do "Dizer na conversa", o titular não revisa a branch de integração: quem roda a revisão, a
+  Verificação da spec e a publicação é a segunda sessão, pelo `/aicf:fechar-demanda`.
+
+`/to-tickets` e `/implement-spec` só o usuário invoca, e o agente não contorna isso de dentro da
+sessão. No Claude Code, eles rodam quando vêm **no começo do pedido que abre a sessão**. São duas
+sessões:
+
+```
+/to-tickets <spec> — execução autônoma: aceite a sua própria divisão e publique os tickets; depois, /aicf:implementar-spec <spec>
+/implement-spec <spec> — execução autônoma pelo contrato de <autonomia.md>; antes de começar, ler esse arquivo e docs/agents/issue-tracker.md, seção "Quando o /implement-spec roda"; ao terminar, /aicf:fechar-demanda
+```
+
+`<autonomia.md>` é o caminho absoluto do arquivo ao lado deste: a segunda sessão não carrega o
+`implementar-spec`, e sem o contrato não saberia quando parar.
+
+Na primeira, o `implementar-spec` encontra os tickets, segue este arquivo, faz o commit e termina
+entregando o segundo comando. Quem abre as sessões é o usuário, ou a sessão que ele encarregou disso.
+Sem ninguém para abri-las, entregar o comando e dizer que a implementação espera por ele.
+
 ## Os dois pontos de entrada
 
 - **De volta do `/to-tickets`, na mesma sessão.**
@@ -26,7 +55,8 @@ Ler os tickets e medir quatro coisas. **Fronteira** é o conjunto de tickets sem
 
 ## Escolher a forma
 
-Com as medidas, recomendar a forma numa pergunta com opções (`AskUserQuestion` no Claude Code):
+Com a autonomia ligada, é `/implement-spec`: pular para a seção dele. Sem ela, com as medidas,
+recomendar a forma numa pergunta com opções (`AskUserQuestion` no Claude Code):
 
 - **`/implement` por ticket** é o padrão. O titular conduz cada ticket e lê o trabalho de cada um
   ao terminar.
@@ -48,7 +78,7 @@ do primeiro ticket da fronteira — `/implement .scratch/<feature>/issues/<NN>-<
 ### 1. Editar os tickets
 
 O implementador vê o próprio ticket, a spec e as notas compartilhadas, nunca o trabalho dos outros em andamento. Propor a edição, mostrar o diff e aplicar com o aceite do
-usuário:
+usuário — com a autonomia ligada, aplicar direto:
 
 - **Dois tickets da mesma fronteira que tocam o mesmo arquivo:** bloqueio entre eles, ou os nomes
   que cada um acrescenta fixados nos dois. A worktree não evita a colisão, só a adia para o merge.
@@ -73,7 +103,8 @@ usuário:
   dependência, a seção do corpo é o bloqueio.
 
 Depois de acrescentar bloqueios, medir a largura da fronteira de novo. Se ela cair abaixo de 2
-tickets prontos ao mesmo tempo, voltar à pergunta da forma com a medida nova.
+tickets prontos ao mesmo tempo, voltar à pergunta da forma com a medida nova; com a autonomia
+ligada, seguir com o `/implement-spec`.
 
 ### 2. Conferir o tracker
 
@@ -97,7 +128,8 @@ de antes da `0.44.0`.
 
 ### 4. Entregar
 
-`/clear`, e então:
+Com a autonomia ligada, o comando é o segundo da seção "Com a autonomia ligada". Sem ela, `/clear`,
+e então:
 
 ```
 /implement-spec <spec> — antes de começar, ler docs/agents/issue-tracker.md, seção "Quando o /implement-spec roda"

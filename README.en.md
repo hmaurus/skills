@@ -164,6 +164,34 @@ There are seven. What separates them is who can invoke each one.
 The skills are small on purpose. They say what the agent could not infer: where to write, what to record, and when to close. What the tool already does well, and what is better decided case by case, stays with the agent.
 
 <details>
+<summary><strong>Letting it run on its own</strong> — the line that turns off the implementation questions</summary>
+
+By default `aicf` asks: which path to follow, whether to run the code review, what to do with the branch. To have the agent go from a finished spec to release and closing without asking, write this line in `CLAUDE.md`, in Portuguese, as the skills read it:
+
+```
+**Autonomia:** até a produção
+```
+
+In `~/.claude/CLAUDE.md` it applies to all your projects in Claude Code; in a project's `CLAUDE.md`, only to that one. `**Autonomia:** desligada` turns it off in a project. What you say in the request beats both: "autonomous up to the deploy" turns it on there, "ask before releasing" holds only the release.
+
+The interview is still yours, and that is where the agent asks for the authorizations the implementation will need. With the line on, a written spec counts as approved. After that, it stops and waits for you in six cases only:
+
+1. the release or the migration failed in production, even after one retry;
+2. it would have to delete data, or do something irreversible, that the spec did not foresee;
+3. it would have to spend money, or use a third-party credential or account, without authorization;
+4. it would have to message the people who use the product, or publish in your name;
+5. it would have to change terms of use, a contract or a license;
+6. the result would differ from what the spec promises, or fail its verification.
+
+In each project's first interview, the agent asks whether that list changes there and writes the answer to the `### Execução autônoma` section of `CLAUDE.md`. At the end of each work item, the report says what it decided without you and what was left for you to do.
+
+A work item too big for one session, with Matt Pocock's skills installed, still needs someone to open the sessions: `/to-tickets` and `/implement-spec` only run when you type them, and the agent ends by handing you the ready command.
+
+**The session has to run without permission prompts**, or it stops at the first one. That is a Claude Code setting, not an `aicf` one. The `auto` mode runs without asking, with background safety checks. `bypassPermissions` skips most checks, and the documentation recommends it [only for isolated environments](https://code.claude.com/docs/en/permission-modes#skip-all-checks-with-bypasspermissions-mode), such as containers or virtual machines.
+
+</details>
+
+<details>
 <summary><strong>Where things live</strong> — the folder structure, or the labels</summary>
 
 In file mode, the folder tells the document's maturity:

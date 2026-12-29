@@ -52,6 +52,15 @@ quando o framework recomenda continuar nele: o `brainstorming` declara `writing-
 terminal, e ainda assim o agente para na fronteira, grava o design como spec e pergunta o caminho
 da implementação.
 
+**A autonomia desliga as perguntas da implementação.** Com a linha `**Autonomia:** até a produção`, o
+agente vai da spec criada até a publicação e o fechamento sem perguntar, e o relatório diz o que ele
+decidiu e o que ficou para o usuário. Vence o que o usuário diz no pedido; depois, a linha do
+`CLAUDE.md` do projeto, onde `desligada` desliga; depois, a do arquivo global do harness
+(`~/.claude/CLAUDE.md` no Claude Code). Sem linha nenhuma, desligada. O que cada projeto libera ou
+acrescenta fica na seção `### Execução autônoma` do `CLAUDE.md` dele, que o `/aicf:criar-spec`
+pergunta uma vez. Os seis casos em que o agente para, e o resto do contrato, estão em
+[`autonomia.md`](../implementar-spec/autonomia.md).
+
 ## Gestão de produto — onde mora o quê
 
 **A mídia do registro é escolha do projeto**, declarada numa linha do `CLAUDE.md`, na seção

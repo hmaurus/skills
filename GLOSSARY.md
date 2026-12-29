@@ -50,6 +50,12 @@ quem não instalou as coleções. Escolhe-se um por fase, e as escolhas são ind
 entrevista" ou "caminho de implementação" conforme a fase.
 _Evitar_: método, modo, fluxo, caminho mínimo (como nome)
 
+**Autonomia**:
+A permissão para o agente ir da spec criada até a publicação e o fechamento sem perguntar. É uma linha
+do `CLAUDE.md`, do projeto ou global, desligada por padrão. Não dispensa a entrevista nem os casos em
+que o agente para e espera o usuário.
+_Evitar_: modo autônomo, piloto automático, bypass (é o modo de permissão do harness)
+
 **Coleção de skills**:
 Um conjunto de skills de terceiro que conduz a engenharia de software: Superpowers ou Matt Pocock,
 as duas que o aicf integra.

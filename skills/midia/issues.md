@@ -138,7 +138,8 @@ grep -c 'Quando o /implement-spec roda' docs/agents/issue-tracker.md            
 cat CLAUDE.md AGENTS.md 2>/dev/null | grep -c 'docs/agents/issue-tracker.md'        # ≥ 1
 ```
 
-**Faltando alguma, propor com o diff e aplicar com o aceite do usuário.** A primeira acrescenta
+**Faltando alguma, propor com o diff e aplicar com o aceite do usuário.** Com a autonomia ligada,
+aplicar sem esperar o aceite. A primeira acrescenta
 esta seção ao fim do arquivo do Matt, sem tocar no resto:
 
 ```markdown

@@ -47,6 +47,9 @@ alvo; daí a forma ser sempre com `../`.
 O sentido contrário — os links que **saem** do arquivo movido — não precisa de comando: são os
 `../<pasta>/` que as pastas irmãs mantêm de pé.
 
+**Spec criada com a autonomia ligada vai em commit e push na hora**, com o que a entrevista escreveu
+junto: a sessão que implementa pode ser outra, noutra pasta, e só vê o que foi enviado.
+
 A linha `Processo` fica logo abaixo do título; o formato é o do `/aicf:fechar-demanda`.
 
 ## Alinhar o tracker do Matt
@@ -71,7 +74,8 @@ grep -c 'Quando o /implement-spec roda' docs/agents/issue-tracker.md            
 cat CLAUDE.md AGENTS.md 2>/dev/null | grep -c 'docs/agents/issue-tracker.md'        # ≥ 1
 ```
 
-**Faltando alguma, propor com o diff só a troca que falta, e aplicar com o aceite do usuário.**
+**Faltando alguma, propor com o diff só a troca que falta, e aplicar com o aceite do usuário.** Com a
+autonomia ligada, aplicar sem esperar o aceite.
 As três primeiras trocas são de uma frase do arquivo do Matt, que traz crases e marcador de lista
 como abaixo; o resto do arquivo — wayfinding, tickets, mapas — fica como está:
 

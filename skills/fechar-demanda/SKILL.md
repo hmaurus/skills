@@ -13,6 +13,12 @@ arquivo de [`midia/`](../midia/) seguir — `arquivo.md` ou `issues.md`; sem lin
 discordar da linha, avisar uma vez e seguir a linha. No modo issue, `/aicf:fechar-demanda #12` fecha
 aquela issue; sem alvo, a demanda é a que a sessão trabalhou.
 
+**Autonomia.** Liga-se no pedido ("autônomo até o deploy") ou pela linha
+`**Autonomia:** até a produção`, no `CLAUDE.md` do projeto ou, se ele não tem a linha, no global do
+harness. Ligada: ler [`autonomia.md`](../implementar-spec/autonomia.md) antes de seguir; a
+revisão roda sem ser proposta, a integração e a publicação seguem a ordem dele sem pergunta, e o
+relatório ganha dois itens. Desligada: esta skill vale como está escrita.
+
 **Antes de qualquer coisa: a implementação terminou inteira?** Caminho de uma das coleções termina no
 passo que ele encadeia — no Superpowers, `finishing-a-development-branch`, que decide o destino do
 código. Sem essa decisão, o registro diz "concluído" e o código fica parado numa branch. Se o
@@ -32,7 +38,8 @@ Rodar o script de check do projeto (lint + format + typecheck) e a suíte de tes
 existe, **no projeto inteiro, nunca só nos arquivos tocados**. Qual é o comando, a seção
 `## Verificação` do `CLAUDE.md` diz — é a que o `/aicf:setup` gera; quando não existe, vale o que
 os scripts do projeto expõem, e não havendo nenhum o relatório registra isso — o passo não some
-em silêncio. Propor revisão de código quando a mudança for além de ajuste de texto —
+em silêncio. Se nenhum passo anterior rodou a **Verificação** da spec, rodá-la aqui: o
+`/implement-spec` do Matt termina sem ela. Propor revisão de código quando a mudança for além de ajuste de texto —
 `/code-review` (só no Claude Code), subagente fresco que não viu a implementação, ou o code review
 do harness; não reler o próprio diff na mesma sessão. **Exigência já satisfeita por um passo do caminho escolhido
 não se repete** — o `subagent-driven-development` termina com revisão do branch inteiro, e o
@@ -88,6 +95,10 @@ passo cobriu qual exigência.
    diz Fora, mudou Escopo, Público ou Modelo, resolveu ou criou um Risco —, sugerir ao usuário
    `/aicf:prd`, que só ele invoca; o fechamento não edita o PRD.
 
+**Com a autonomia ligada, o fechamento definitivo também chega à branch de produção**, pelo mesmo
+caminho do código: concluída que só existe na branch de trabalho não terminou. O parcial, não: vai em
+push só na branch onde o trabalho está.
+
 O fechamento vai num commit próprio, separado do commit de código; quando o processo escolhido já
 commitou por conta própria, cobre só o registro. Tarefa pequena (fix trivial, copy, renomeação)
 cabe num commit, e a demanda pode nascer já no fechamento: o relatório registra o que foi feito
@@ -95,7 +106,8 @@ e a demanda nasce concluída, pela receita da mídia.
 
 **A última mensagem diz se a sessão pode acabar.** Nada pendente — trabalho commitado, enviado e
 com o CI conferido, quando o projeto tem —: dizer que já dá para fechar a sessão ou limpá-la
-(`/clear` no Claude Code). Algo pendente: listar o que falta e quem faz.
+(`/clear` no Claude Code). Algo pendente: listar o que falta e quem faz. Com a autonomia ligada, ela
+repete as decisões tomadas sem o usuário e as pendências dele.
 
 ## Sessão que acaba antes da demanda
 
@@ -108,7 +120,9 @@ issue, a edição do corpo da issue. No fechamento definitivo o bloco some, abso
 
 Quando o usuário sinaliza a parada, o agente registra sem perguntar. Quando é o agente que
 percebe o aperto, ele avisa e a decisão é do usuário — encerrar o trabalho por conta própria
-para registrar, não.
+para registrar, não. Com a autonomia ligada não há a quem perguntar: registrar, com as decisões
+tomadas sem o usuário e as pendências dele no mesmo bloco, commitar, dar push na branch atual e
+terminar com o comando de retomada.
 
 ## O relatório
 
@@ -124,6 +138,9 @@ resolvida **de fato**, não como foi planejada — registrar divergências plano
 - **Validação** — comandos executados, runs de CI, testes manuais
 - **Escopo efetivo** — se o fix afetou mais coisas que a demanda previa
 - **Lições** (opcional) — armadilhas, hipóteses erradas, diffs dev/prod
+- **Decisões tomadas sem o usuário** (só com a autonomia ligada, e aí sempre; "nenhuma" quando for o
+  caso) — o que, por quê, e as dúvidas de comportamento em que se fez o mínimo
+- **Pendências do usuário** (a mesma regra) — o que falta e como fazer
 
 Vale aqui a regra do passo 3: número e afirmação de estado entram com o teste que os refuta — é
 neste bloco que a medição congelada em prosa costuma nascer.

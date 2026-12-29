@@ -162,6 +162,34 @@ São sete. A diferença entre elas é quem pode chamar cada uma.
 As skills são pequenas de propósito. Elas dizem o que o agente não teria como inferir: onde gravar, o que registrar e quando fechar. O que a ferramenta já faz bem, e o que se decide melhor no caso concreto, fica com o agente.
 
 <details>
+<summary><strong>Deixar rodando sozinho</strong> — a linha que desliga as perguntas da implementação</summary>
+
+Por padrão, o aicf pergunta: qual caminho seguir, se roda a revisão de código, o que fazer com a branch. Para o agente ir da spec pronta até a publicação e o fechamento sem perguntar, escreva esta linha no `CLAUDE.md`:
+
+```
+**Autonomia:** até a produção
+```
+
+No `~/.claude/CLAUDE.md` ela vale para todos os seus projetos no Claude Code; no `CLAUDE.md` de um projeto, só para ele. `**Autonomia:** desligada` desliga num projeto. O que você diz no pedido vence as duas: "autônomo até o deploy" liga ali, "pergunte antes de publicar" segura só a publicação.
+
+A entrevista continua com você, e é nela que o agente pede as autorizações que a implementação vai precisar. Com a linha ligada, a spec criada já vale como aprovada. Depois disso, ele só para e espera você em seis casos:
+
+1. a publicação ou a migration falhou em produção, mesmo depois de uma nova tentativa;
+2. é preciso apagar dado, ou fazer algo irreversível, que a spec não previu;
+3. é preciso gastar dinheiro, ou usar credencial ou conta de terceiro, sem autorização;
+4. é preciso mandar mensagem a quem usa o produto, ou publicar em seu nome;
+5. é preciso mudar termos de uso, contrato ou licença;
+6. o resultado sairia diferente do que a spec promete, ou reprovado na verificação dela.
+
+Na primeira entrevista de cada projeto, o agente pergunta se essa lista muda ali e grava a resposta na seção `### Execução autônoma` do `CLAUDE.md`. No fim de cada demanda, o relatório diz o que ele decidiu sem você e o que ficou para você fazer.
+
+Demanda grande demais para uma sessão, com as skills do Matt Pocock instaladas, ainda precisa de alguém para abrir as sessões: o `/to-tickets` e o `/implement-spec` só rodam digitados por você, e o agente termina entregando o comando pronto.
+
+**A sessão precisa rodar sem pedidos de permissão**, senão ela para no primeiro. Isso é configuração do Claude Code, não do aicf. O modo `auto` executa sem pedir, com verificações de segurança em segundo plano. O `bypassPermissions` dispensa quase todas as conferências, e a documentação o indica [só para ambiente isolado](https://code.claude.com/docs/en/permission-modes#skip-all-checks-with-bypasspermissions-mode), como container ou máquina virtual.
+
+</details>
+
+<details>
 <summary><strong>Onde as coisas ficam</strong> — a estrutura de pastas, ou os labels</summary>
 
 No modo arquivo, a pasta diz a maturidade do documento:

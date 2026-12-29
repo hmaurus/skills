@@ -18,6 +18,12 @@ não há alvo a adotar.
 
 ## Antes de perguntar
 
+**Autonomia.** Liga-se no pedido ("autônomo até o deploy") ou pela linha
+`**Autonomia:** até a produção`, no `CLAUDE.md` do projeto ou, se ele não tem a linha, no global do
+harness. Ligada: ler [`autonomia.md`](../implementar-spec/autonomia.md) antes de seguir; a
+entrevista passa a ser a última consulta ao usuário, e a spec criada já vale como aprovada.
+Desligada: esta skill vale como está escrita.
+
 Ler o que a demanda toca no repositório — o intent, se existe, e o código, os docs, os ADRs
 (`docs/adr/`) e os commits recentes da área —, **se ainda não tiver lido nesta sessão**. O que se descobre lendo não é
 pergunta: fato do repositório é trabalho do agente; decisão é do usuário.
@@ -39,6 +45,18 @@ Cobrir implementação técnica, UX, casos de borda e o que pode dar errado. **N
 com pergunta óbvia** — ir nas partes difíceis que o usuário talvez não tenha considerado.
 
 Continuar até não sobrar decisão em aberto, e só então escrever.
+
+**Com a autonomia ligada, duas coisas a mais antes de escrever:**
+
+- **As exceções do projeto, uma vez só.** Se o `CLAUDE.md` do projeto não tem a seção
+  `### Execução autônoma`, mostrar os seis casos em que o agente para, da lista do `autonomia.md`, e
+  perguntar se algo muda neste projeto: o que ali se pode fazer sozinho, o que também volta para o
+  usuário e como as mudanças aparecem no relatório. A resposta vira a seção, com a data, inclusive
+  quando é "nada muda" — é ela que impede a pergunta de voltar. Texto longo vai para
+  `docs/referencias/`, com um resumo na seção.
+- **Tudo o que é decisão do usuário, agora.** Passar a demanda pela lista do que para e perguntar as
+  autorizações que a implementação vai pedir: gasto, credencial, dado apagado, mensagem a quem usa o
+  produto, texto jurídico. Gravá-las na spec, em `## Autorizações do usuário (AAAA-MM-DD)`.
 
 **Entrevista que já aconteceu** — pelo `brainstorming` (Superpowers) ou pelo `grill-with-docs`
 (Matt Pocock) — não se repete: partir do que a conversa decidiu, perguntar só o que falta
@@ -90,7 +108,8 @@ Sem mídia declarada e sem `docs/projeto/`, perguntar onde gravar em vez de inve
 
 ## Ao terminar
 
-1. Mostrar a spec e pedir revisão antes de considerar fechada.
+1. Mostrar a spec e pedir revisão antes de considerar fechada. Com a autonomia ligada, não pedir:
+   resumir a spec e, feitos os passos 2 e 3, fazer commit e push do que esta sessão gravou.
 2. Registrar logo abaixo do título — no modo issue, na primeira linha do corpo — o que já é fato,
    mais a sugestão de caminho: um dos instalados (`aicf-direto`, `aicf-plan`, ou a skill de outra
    coleção), com o motivo numa frase:
@@ -98,15 +117,19 @@ Sem mídia declarada e sem `docs/projeto/`, perguntar onde gravar em vez de inve
    O critério para sugerir está em
    [`../implementar-spec/caminhos.md`](../implementar-spec/caminhos.md): ler antes de gravar a
    sugestão. Quem decide é o `/aicf:implementar-spec`, inclusive quando a implementação emenda
-   nesta sessão (passo 4). Com a sugestão `to-tickets`, dizer ao usuário que a implementação
-   começa por `/aicf:implementar-spec <spec>`, que alinha o tracker, entrega o `/to-tickets` e, de
+   nesta sessão (passo 4). Com a sugestão `to-tickets` e sem a autonomia, dizer ao usuário que a
+   implementação começa por `/aicf:implementar-spec <spec>`, que alinha o tracker, entrega o `/to-tickets` e, de
    volta dele ou numa sessão nova, ajuda a escolher entre `/implement` por ticket e
-   `/implement-spec`.
-3. Entrevista pelo `grill-with-docs` → rodar a operação "Alinhar o tracker do Matt" da receita da
-   mídia ([`arquivo.md`](../midia/arquivo.md) ou [`issues.md`](../midia/issues.md)) antes de o
+   `/implement-spec`. Com a autonomia ligada, a sugestão segue o critério por tamanho do mesmo
+   `caminhos.md`.
+3. Entrevista pelo `grill-with-docs`, ou, com a autonomia ligada, sugestão `to-tickets` depois de
+   qualquer entrevista → rodar a operação "Alinhar o tracker do Matt" da receita da mídia ([`arquivo.md`](../midia/arquivo.md) ou [`issues.md`](../midia/issues.md)) antes de o
    usuário ir embora. Quem limpa a sessão e digita `/to-tickets` direto não passa pelo
    `/aicf:implementar-spec`, e sem a operação, no modo arquivo, os tickets nascem sem a linha que leva à spec, e o
    `/implement-spec` sem as regras que ele lê no tracker.
 4. Entrevista curta e demanda pequena → seguir na mesma sessão, se o usuário quiser emendar a
    implementação. Entrevista longa → sugerir limpar a sessão (`/clear` no Claude Code) ou abrir
    outra: a spec deve bastar sozinha, e o resíduo da conversa ancora a implementação na memória em vez do texto.
+   Com a autonomia ligada, a demanda pequena emenda sem perguntar, pelo `/aicf:implementar-spec`; as
+   outras terminam com o comando da sessão seguinte: `/aicf:implementar-spec <spec>`, ou, com a
+   sugestão `to-tickets`, a primeira abertura do [`matt.md`](../implementar-spec/matt.md).
