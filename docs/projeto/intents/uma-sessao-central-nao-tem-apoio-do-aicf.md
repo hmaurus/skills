@@ -40,7 +40,7 @@ trabalho e não perde nada.
 | --- | --- | --- |
 | 1. Pedido | usuário, na central | A central abre a sessão de entrevista na pasta do projeto, com um nome que diz o projeto e a demanda. Pedido pequeno, sem decisão em aberto, vai direto a uma sessão que faz e fecha |
 | 2. Entrevista | usuário, na sessão nova | `/aicf:criar-spec`, como hoje |
-| 3. Aprovação | usuário, na mesma sessão | Uma pergunta só: aprova a spec, e até onde a implementação vai sozinha. A sessão grava a resposta na spec, faz commit e push, e só então avisa a central |
+| 3. Aprovação | usuário, na mesma sessão | Aprova a spec. A implementação vai sozinha até a produção, salvo se ele disser outra coisa. A sessão grava a aprovação e o alcance na spec, faz commit e push, e só então avisa a central |
 | 4. Passagem | central | Lê a spec no repositório, confere a aprovação e o push, e para a sessão da entrevista |
 | 5. Ordem | central | Compara a spec com as que estão em andamento e decide entre paralelo e sequência |
 | 6. Implementação | sessão nova, uma por spec | `/aicf:implementar-spec`, publicação e `/aicf:fechar-demanda` |
@@ -143,8 +143,8 @@ A resposta é dada dentro da sessão que perguntou. A central avisa e aponta a s
 
 | Skill | Mudança |
 | --- | --- |
-| `criar-spec` | Ao aprovar, pergunta o alcance da autonomia, grava os campos, faz commit e push. Avisa quem abriu a sessão, quando o pedido inicial disser a quem |
-| `implementar-spec` | Lê a aprovação. Com autonomia, segue a sugestão sem perguntar; `aicf-plan` vira `aicf-direto`, com o plano revisado por um subagente que não o escreveu. Confere `depois de` antes de publicar |
+| `criar-spec` | Na aprovação, grava os campos, com o alcance padrão ou o que o usuário disser, faz commit e push. Avisa quem abriu a sessão, quando o pedido inicial disser a quem |
+| `implementar-spec` | Lê a aprovação. Com autonomia, segue sem perguntar: `aicf-direto`, ou `to-tickets` e `implement-spec` quando a spec não cabe numa sessão. Sugestão `aicf-plan` vira `aicf-direto`, com o plano revisado por um subagente que não o escreveu. Confere `depois de` antes de publicar |
 | `fechar-demanda` | Com autonomia, integra e publica conforme a aprovação. O relatório ganha as decisões tomadas sem o usuário e as pendências dele. Garante que o fechamento chegue à branch de produção |
 | `proxima-demanda` | Marca o que já está em andamento e aponta o par que pode andar junto |
 | `midia/` | A regra de commit e push da spec aprovada, e os campos novos nos dois modos |
@@ -210,23 +210,35 @@ O que a prática já mostrou, antes do teste:
   porte](../intents/o-criterio-de-caminho-ignora-presenca-e-porte.md): com central, o usuário está
   ausente por padrão na implementação.
 - [O `/to-tickets` espera a sessão seguinte](../intents/o-to-tickets-espera-a-sessao-seguinte.md): os
-  comandos do Matt que só o usuário digita precisam acontecer na sessão da entrevista.
+  comandos do Matt que só o usuário digita, e onde eles rodam. Pesa na pergunta 6.
 - [A ordem sugerida some com a sessão](../intents/a-ordem-sugerida-some-com-a-sessao.md): o arquivo de
   ordem que ela propõe e o campo `depois de` não podem dizer a mesma coisa em dois lugares.
 
 ## Em aberto para a entrevista
 
+Em 2026-12-29 o usuário respondeu às perguntas 2 e 6: "por default, se eu não disser nada os modos
+de implementação serão sempre com autonomia até deploy aicf-direto ou to-tickets + implement-spec".
+As outras seis seguem abertas.
+
 1. **O teste serviu?** Com o resultado das duas implementações, seguir, ajustar ou parar.
-2. **A aprovação vale até onde, por padrão?** Perguntar a cada spec, ou valer "até a produção" em
-   todo projeto que o usuário marcar. Recomendação: perguntar a cada spec, com a opção do projeto
-   já sugerida.
+2. **A aprovação vale até onde, por padrão?** _Respondida em 2026-12-29:_ até a produção, sem
+   perguntar a cada spec. O usuário diz quando quiser diferente. **Falta decidir** onde esse padrão
+   fica escrito, já que é a escolha deste usuário e não a de todo mundo que instala o aicf: a área do
+   projeto que a intent da autonomia propõe é a candidata.
 3. **Os dois campos na linha `Processo` bastam?** A alternativa é um estado novo no registro (pasta
    ou label "aprovada"). Recomendação: os campos.
 4. **A lista do que sempre para** está certa? Falta ou sobra algum item?
 5. **A central fica no plugin privado?** Ou o usuário quer uma `/aicf:central` pública desde já.
-6. **Com autonomia, o caminho do Matt é opção?** Os comandos dele só o usuário digita. Ou ele os
-   digita na sessão da entrevista, ou a implementação autônoma usa os outros caminhos.
-   Recomendação: os outros caminhos.
+6. **Com autonomia, o caminho do Matt é opção?** _Respondida em 2026-12-29:_ sim, para a spec grande
+   demais para uma sessão. **Falta resolver** como começar, porque o `/to-tickets` e o
+   `/implement-spec` só o usuário invoca:
+   - **A testar:** se uma sessão aberta com `claude --bg` e o comando no começo do pedido conta como
+     invocação do usuário. Encerra quando um teste assim rodar a skill ou for recusado.
+   - **O `/to-tickets` também para no meio:** ele mostra a divisão e espera a aprovação do usuário
+     (`grep -c 'Iterate until the user approves the breakdown'
+     ~/.claude/plugins/cache/mattpocock/mattpocock-skills/1.3.2/skills/engineering/to-tickets/SKILL.md`
+     → 1). Decidir se, com autonomia, um subagente revisor responde, ou se o fatiamento fica na sessão
+     da entrevista, com o usuário presente.
 7. **Quantas specs em paralelo?** Recomendação: duas.
 8. **Uma demanda só ou duas?** Entrevistar esta junto da intent da autonomia, ou depois dela.
    Recomendação: entrevistar juntas e implementar a autonomia primeiro.
