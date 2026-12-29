@@ -31,6 +31,8 @@ número não, e não existe `ROADMAP.md`.
 | Gravar o relatório | `gh issue comment <n> --body-file <arq>` |
 | Concluir | `gh issue edit <n> --remove-label <label-atual>` e `gh issue close <n>`; se o merge de um PR já a fechou, só tirar o label, sem reabrir — o relatório já foi como comentário |
 | Referenciar outra demanda | `#<n>` |
+| Declarar que uma spec espera outra | no fim da linha `Processo`, `depois de: #<n>` |
+| Conferir se outra demanda terminou | `gh issue view <n> --json state,stateReason -q '.state+" "+.stateReason'` → `CLOSED COMPLETED`, e o último commit do relatório dela na produção: `git merge-base --is-ancestor <sha> origin/<produção>` com saída 0 |
 | Corrigir referências após mover | não se aplica — `#12` não muda de lugar |
 
 Os três labels são exclusivos entre si: mudar de estado é sempre **remover o atual e pôr o novo**,

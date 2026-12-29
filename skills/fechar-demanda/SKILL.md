@@ -32,6 +32,10 @@ dos checks abaixo, rodados na branch de integração, o destino é pergunta com 
 revisão. Qualquer escolha fecha a demanda; o commit de fechamento vai onde o código ficou, e no PR
 aberto ele entra no PR.
 
+**`depois de` pendente na linha `Processo`** (a demanda apontada ainda não está concluída; a receita da
+mídia confere) → nenhum merge na branch de trabalho nem na de produção, seja qual for o caminho. O
+fechamento é parcial, e o campo fica na linha até a demanda ser publicada.
+
 ## Antes do relatório
 
 Rodar o script de check do projeto (lint + format + typecheck) e a suíte de testes, quando
@@ -137,6 +141,9 @@ resolvida **de fato**, não como foi planejada — registrar divergências plano
 - **Commits** — hashes e mensagens, incluindo fixes parciais e revertidos
 - **Validação** — comandos executados, runs de CI, testes manuais
 - **Escopo efetivo** — se o fix afetou mais coisas que a demanda previa
+- **O que ficou fora do alcance da sessão** (só em worktree) — atualizar o checkout principal
+  (`git pull --ff-only`) e remover a própria worktree, com o caminho dela. A última mensagem
+  repete a lista
 - **Lições** (opcional) — armadilhas, hipóteses erradas, diffs dev/prod
 - **Decisões tomadas sem o usuário** (só com a autonomia ligada, e aí sempre; "nenhuma" quando for o
   caso) — o que, por quê, e as dúvidas de comportamento em que se fez o mínimo
@@ -154,12 +161,17 @@ pode trazer um terceiro campo, `sugestão: <valor> (motivo)`, gravado pelo `cria
 fechar, o caminho seguido substitui `a definir · sugestão: ...` inteiro, e a sugestão some. Se o
 caminho seguido divergiu da sugestão, o relatório diz por quê em "Escopo efetivo" ou "Lições";
 seguir a sugestão no caso óbvio, sem perguntar, é o comportamento certo e não recebe marca.
+**`depois de: <outra demanda>`** é o último campo, só quando existe dependência: esta demanda não se
+publica antes de a outra estar concluída na branch de produção. Quem o escreve é o `criar-spec`, ou
+quem decide a ordem depois; a forma do valor é a da receita da mídia. No fechamento definitivo ele sai junto com
+a sugestão.
 Referências externas (issues, tickets, PRs) entram no fim da mesma linha. **No modo issue, o
 número da própria issue não entra** — a demanda *é* a issue, e repeti-lo dentro dela é um segundo
 lugar guardando o mesmo estado.
 
 ```
 Processo — entrevista: criar-spec · implementação: a definir · sugestão: aicf-direto (toca dois arquivos, sem decisão de abordagem)
+Processo — entrevista: criar-spec · implementação: a definir · sugestão: aicf-direto (um arquivo) · depois de: [título](../specs/<nome>.md)
 Processo — entrevista: nenhuma · implementação: aicf-direto
 Processo — entrevista: grill-with-docs · implementação: aicf-plan
 Processo — entrevista: brainstorming · implementação: subagent-driven-development

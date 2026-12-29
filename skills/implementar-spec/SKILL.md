@@ -20,6 +20,12 @@ escrita.
    da mídia** e perguntar, em vez de adivinhar. Alvo que ainda é intent — arquivo em `intents/`,
    linha do `ROADMAP.md`, ou issue `aicf:intent` — que o usuário mandou implementar sem entrevista:
    virar spec pela receita da mídia, com `entrevista: nenhuma` na linha `Processo`, e seguir.
+   **`depois de` na linha `Processo`:** conferir, pela receita da mídia, se a demanda apontada já está
+   concluída. Se não está, esta não se publica antes dela. Com a autonomia ligada, adiantar o código
+   numa branch própria e aguardar pelo "Esperar a vez" do `autonomia.md`; se as duas specs mexem no mesmo
+   arquivo de código ou no esquema do banco, aguardar antes de escrever código. Sem a autonomia, avisar e perguntar
+   com opções: adiantar o código e parar antes de integrar, ou deixar para depois da outra. Isso limita
+   também o passo de integração das coleções: enquanto pendente, o destino do código é ficar na branch.
 2. **Ler os arquivos que a spec nomeia**, e o que já existe de parecido no repositório. A
    segunda parte vai para subagente: procurar o que já existe é leitura ampla, e feita no
    contexto principal ela gasta o que a implementação vai precisar. **Ao ler, perguntar se o
@@ -94,7 +100,8 @@ escrita.
    versionado (`.env`, banco, pasta gitignored): a worktree nasce sem ele. **No Matt, o workspace
    se decide no `matt.md`, depois da forma:** com `/implement-spec`, não escolher workspace —
    branch e worktrees são do método; a restrição acima vale para a escolha do aicf, e o estado não
-   versionado segue o tratamento de `matt.md`. Dizer numa linha o que
+   versionado segue o tratamento de `matt.md`. Várias demandas ao mesmo tempo, cada uma na sua sessão:
+   o critério de paralelo e a ordem de publicar estão no [`central.md`](central.md). Dizer numa linha o que
    decidiu e por quê — seja qual for o caminho, inclusive o de uma coleção, antes de passar a vez.
 
 Se a spec não diz o suficiente para implementar, dizer isso e propor uma rodada de
@@ -130,7 +137,8 @@ até o registro. **Não presumir o ritual pela memória desta skill.**
 
 **Em branch própria ou worktree, integrar antes do relatório:** checks e revisão do fechamento
 rodam na branch; depois, pergunta com opções — merge na branch de origem, PR, ou deixar a branch. O
-commit de fechamento vai onde o código ficou.
+commit de fechamento vai onde o código ficou. Com `depois de` ainda pendente, o merge na branch de
+origem não entra nas opções, e o fechamento é parcial.
 
 **Com a autonomia ligada**, integrar e publicar sem perguntar, em qualquer workspace, pelo "Publicar"
 do `autonomia.md`: depois dos checks e da revisão, antes do relatório.

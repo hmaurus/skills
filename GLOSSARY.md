@@ -56,6 +56,11 @@ do `CLAUDE.md`, do projeto ou global, desligada por padrão. Não dispensa a ent
 que o agente para e espera o usuário.
 _Evitar_: modo autônomo, piloto automático, bypass (é o modo de permissão do harness)
 
+**Central**:
+A sessão que fica aberta com o usuário e abre as outras: a que o entrevista e as que implementam, uma
+por spec. Acompanha, confere o fim no repositório, limpa e relata. Não entrevista nem implementa.
+_Evitar_: orquestrador (é quem distribui tickets dentro de uma spec), sessão principal, líder
+
 **Coleção de skills**:
 Um conjunto de skills de terceiro que conduz a engenharia de software: Superpowers ou Matt Pocock,
 as duas que o aicf integra.

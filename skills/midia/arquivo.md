@@ -33,6 +33,8 @@ vira arquivo, a pasta é o registro inteiro e **a linha sai do roadmap**.
 | Gravar o relatório | no fim do arquivo da demanda |
 | Concluir | `git mv` para `docs/projeto/concluidas/` |
 | Referenciar outra demanda | link relativo, **sempre** `[título](../<pasta>/<nome>.md)` — inclusive para arquivo da mesma pasta |
+| Declarar que uma spec espera outra | no fim da linha `Processo`, `depois de: [título](../specs/<nome>.md)` |
+| Conferir se outra demanda terminou | `git fetch -q && git cat-file -e origin/<produção>:docs/projeto/concluidas/<nome>.md && echo concluída`; em projeto sem remoto, `test -f docs/projeto/concluidas/<nome>.md` |
 | Corrigir referências após mover | `grep -rn '<nome-do-arquivo>' --include='*.md' .` |
 
 **As quatro pastas são irmãs.** `backlog/`, `intents/`, `specs/` e `concluidas/` ficam no mesmo
@@ -43,12 +45,19 @@ alvo; daí a forma ser sempre com `../`.
 
 **Mover quebra link — no sentido de quem aponta para o arquivo.** `git mv` de `intents/` para
 `specs/`, e de `specs/` para `concluidas/`, muda o caminho que outras demandas, ADRs e o
-`CHANGELOG.md` citam. O `grep` acima acha todos; rodar depois de cada `git mv`, antes de commitar.
+`CHANGELOG.md` citam, e o `depois de` das specs que esperavam por ele. O `grep` acima acha todos;
+rodar depois de cada `git mv`, antes de commitar.
 O sentido contrário — os links que **saem** do arquivo movido — não precisa de comando: são os
 `../<pasta>/` que as pastas irmãs mantêm de pé.
 
 **Spec criada com a autonomia ligada vai em commit e push na hora**, com o que a entrevista escreveu
-junto: a sessão que implementa pode ser outra, noutra pasta, e só vê o que foi enviado.
+junto: a sessão que implementa pode ser outra, noutra pasta, e só vê o que foi enviado. O mesmo quando
+alguém espera o aviso da spec pronta.
+
+**O push leva a branch inteira.** Antes dele, `git fetch -q && git log --oneline origin/<trabalho>..HEAD`
+só pode mostrar commits desta sessão. Com commit de outra no meio, ou com o checkout numa branch que não
+é a de trabalho, enviar a spec sozinha, a partir de uma worktree temporária de `origin/<trabalho>`
+(`git worktree add --detach <pasta> origin/<trabalho>`), por `git push origin HEAD:<trabalho>`.
 
 A linha `Processo` fica logo abaixo do título; o formato é o do `/aicf:fechar-demanda`.
 

@@ -142,3 +142,12 @@ continua pelo mesmo registro. Várias demandas independentes que andam juntas s�
 separadas**, e a relação mora na prosa de cada uma — "bloqueia", "habilita", "depende de",
 nomeando o outro lado: o arquivo, no modo arquivo; `#<n>`, no modo issue. Não em subpasta, e não
 numa lista à parte, que envelheceria. O _porquê_ das decisões mora na demanda, não na conversa.
+
+**A dependência que segura a publicação vai na linha `Processo`**, no campo `depois de`: a spec que o
+traz não se publica antes de a outra estar concluída na branch de produção. O `/aicf:implementar-spec`
+confere, e o `/aicf:proxima-demanda` recomenda a outra primeiro.
+
+**Uma sessão central** é uma conversa que fica com o usuário e abre as outras: a que o entrevista e as
+que implementam, uma por spec. O método — quando duas specs andam juntas, quem publica primeiro, como
+conferir que terminou e o que limpar depois — está em
+[`central.md`](../implementar-spec/central.md). Ele depende do Claude Code.

@@ -192,6 +192,15 @@ A work item too big for one session, with Matt Pocock's skills installed, still 
 </details>
 
 <details>
+<summary><strong>Several work items at once</strong> — one conversation that opens and follows the others</summary>
+
+You can talk to a single session, the **central** one, and let it open the others: the one that interviews you and the ones that implement, one per spec. `aicf` brings the method, in [`central.md`](skills/implementar-spec/central.md) (in Portuguese): when two specs can run side by side, which one is released first, how to check that a work item is really finished, and what to clean up afterwards. It also serves whoever opens the sessions by hand. To use it, ask the session to read that file and run the work items by it. There is no command for this, and the method depends on Claude Code.
+
+When a spec cannot be released before another one, that is written in it, in the `depois de` field ("after") of the `Processo` line. With autonomy on, `/aicf:implementar-spec` writes the code ahead on a branch, waits for the other to reach production, and only then releases. `/aicf:proxima-demanda` reads the same field: it recommends first the one the others wait for, does not suggest what is already under way in another session, and says whether a pair can run side by side.
+
+</details>
+
+<details>
 <summary><strong>Where things live</strong> — the folder structure, or the labels</summary>
 
 In file mode, the folder tells the document's maturity:

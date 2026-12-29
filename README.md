@@ -190,6 +190,15 @@ Demanda grande demais para uma sessão, com as skills do Matt Pocock instaladas,
 </details>
 
 <details>
+<summary><strong>Várias demandas ao mesmo tempo</strong> — uma conversa que abre e acompanha as outras</summary>
+
+Você pode falar com uma sessão só, a **central**, e deixar que ela abra as outras: a que entrevista você e as que implementam, uma por spec. O aicf traz o método, em [`central.md`](skills/implementar-spec/central.md): quando duas specs podem andar juntas, quem publica primeiro, como conferir que uma demanda terminou e o que limpar depois. Serve também para quem abre as sessões à mão. Para usar, peça à sessão que leia esse arquivo e conduza as demandas por ele. Não há comando para isso, e o método depende do Claude Code.
+
+Quando uma spec não pode ser publicada antes de outra, isso fica escrito nela, no campo `depois de` da linha `Processo`. Com a autonomia ligada, o `/aicf:implementar-spec` adianta o código numa branch, espera a outra chegar à produção e só então publica. O `/aicf:proxima-demanda` lê o mesmo campo: recomenda primeiro a que as outras esperam, não sugere o que já está em andamento noutra sessão e diz se há um par que pode andar junto.
+
+</details>
+
+<details>
 <summary><strong>Onde as coisas ficam</strong> — a estrutura de pastas, ou os labels</summary>
 
 No modo arquivo, a pasta diz a maturidade do documento:

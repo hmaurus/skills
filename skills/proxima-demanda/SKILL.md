@@ -29,6 +29,10 @@ No modo issue, o corpo se lê com `gh issue view <n>`. E, nos dois modos:
   `docs/superpowers/plans/` com tarefa sem marcar (Superpowers). Ticket cuja linha `**Spec:**`
   aponta para `concluidas/` é resíduo, não trabalho: a demanda fechou e o status do ticket ficou
   para trás.
+- **O que já está em andamento noutra sessão**, no Claude Code:
+  `claude agents --json --all --cwd "$(git rev-parse --show-toplevel)" | jq -r '.[] | "\(.state // .status)\t\(.name)"'`.
+  `working` e `blocked` são trabalho em curso, e o nome da sessão, quando bem dado, traz a demanda. A
+  lista inclui esta própria sessão.
 - **O que o `CLAUDE.md` do projeto nomeie como fonte de trabalho além destas** — uma pasta de
   pareceres de revisão, por exemplo.
 
@@ -47,6 +51,10 @@ Na ordem, o que passa à frente:
 4. **O próximo bloco do PRD.**
 5. As demais decididas.
 
+Demanda em andamento noutra sessão não se recomenda: aparece na resposta como em andamento. Spec com
+`depois de` pendente não se recomenda antes da demanda que ela espera. Se a outra já terminou, conferir
+pela receita da mídia ([`arquivo.md`](../midia/arquivo.md) ou [`issues.md`](../midia/issues.md)).
+
 Demanda cujo gatilho ainda não disparou fica de fora, mesmo decidida. Demanda que depende de
 alguém além do agente — parecer, painel de terceiro, credencial — entra com o nome de quem
 destrava.
@@ -55,6 +63,9 @@ destrava.
 
 - **Uma recomendação**, com o motivo citando o registro: arquivo, issue ou seção do PRD.
 - **Até duas alternativas**, cada uma com a condição em que passaria à frente.
+- **O par que pode andar junto**, quando há duas specs prontas, ou uma pronta e outra em andamento:
+  ler a seção "Paralelo ou sequência" do [`central.md`](../implementar-spec/central.md) e aplicar. Sem
+  par possível, dizer o motivo em uma linha.
 - **A pergunta que decide entre elas**, quando o registro não a responde.
 - **O aviso de régua defasada**, quando o passo 1 achou: sugerir `/aicf:prd`. A recomendação
   segue mesmo assim.

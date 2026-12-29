@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.47.0 — 2026-12-29
+
+- **O método da sessão central entra em `skills/implementar-spec/central.md`:** uma conversa que abre a
+  sessão da entrevista e as da implementação, uma por spec, confere o fim no repositório, limpa e
+  relata. Traz o que escrever no pedido, os comandos de abertura, o critério de paralelo ou sequência
+  (no máximo duas specs por projeto), quem publica primeiro e os avisos. Sem comando próprio: seria só
+  do Claude Code. A pesquisa que o embasa:
+  [sessão central nos vizinhos e no Claude Code](docs/referencias/sessao-central-nos-vizinhos-e-no-claude-code.md).
+- **Campo `depois de` na linha `Processo`:** a spec que o traz não se publica antes de a outra estar
+  concluída na branch de produção. O `criar-spec` lê as outras specs abertas e o grava; o
+  `implementar-spec` o confere; o `proxima-demanda` recomenda a outra primeiro; no fechamento ele sai.
+- **"Esperar a vez", no `autonomia.md`:** com a dependência pendente, ou outra sessão publicando, o
+  código fica numa branch própria, e a sessão espera pela ferramenta `Monitor`, em rodadas de 30 minutos,
+  até seis horas. Comando comum em segundo plano não serve: sessão sem ninguém dentro pode ser desligada
+  depois de uma hora, e a documentação conta o monitor como trabalho, mas não o comando
+  (`curl -sL https://code.claude.com/docs/en/agent-view.md | grep -c 'A running subagent, workflow, monitor'`
+  → 1, em 2026-12-29).
+- **Publicar ganha quatro cuidados.** Olhar o que vai junto também antes de integrar; trazer a branch de
+  trabalho remota e repetir os checks se veio commit novo; não publicar por cima de deploy que falhou;
+  enviar à produção o próprio commit, e não a ponta da branch. Olhando só antes da produção, duas sessões que integrassem juntas esperariam uma pela outra.
+  Código de demanda em andamento passa a ser motivo de esperar, e o de demanda pronta, parada só pela
+  publicação, vai junto; antes, os dois viravam pendência.
+- **O push da spec confere o que leva:** com outra sessão no mesmo checkout, `git push` mandaria também os
+  commits inacabados dela.
+- **O `criar-spec` avisa quem abriu a sessão**, quando o pedido diz a quem: uma mensagem, depois do push.
+  Nesse caso ele não emenda a implementação, que quem foi avisado abre.
+- **O `proxima-demanda` vê o que já está em andamento** noutra sessão do Claude Code e diz se há um par de
+  specs que pode andar junto. **O `fechar-demanda`**, em worktree, lista o que a sessão não alcança.
+- Conferir: `grep -l 'central.md' skills/*/SKILL.md` lista `ajuda`, `implementar-spec` e
+  `proxima-demanda`. O ciclo inteiro com uma central depende do usuário: encerra na primeira demanda que
+  passar por ela, com a `0.47.0` instalada e as sessões reiniciadas.
+
 ## 0.46.0 — 2026-12-29
 
 - **A autonomia vira uma linha do `CLAUDE.md`.** Com `**Autonomia:** até a produção`, no arquivo do

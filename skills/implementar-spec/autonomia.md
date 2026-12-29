@@ -79,12 +79,70 @@ delas a disser:
    `gh run view <id> --json jobs --jq '.jobs[] | "\(.name): \(.conclusion)"'`;
 5. havendo endereço de produção, uma requisição real a ele.
 
-**Qualquer que seja a ordem, olhar o que vai junto antes do envio à produção:**
-`git log --oneline origin/<produção>..origin/<trabalho>`. Com commit de outra demanda ainda não
-concluída, ou que o usuário mandou segurar, não enviar: a publicação vira pendência.
+**Qualquer que seja a ordem, quatro cuidados:**
+
+1. **Olhar o que vai junto**, depois de `git fetch -q`. Antes de integrar:
+   `git log --oneline origin/<produção>..origin/<trabalho>`. Antes do envio à produção:
+   `git log --oneline origin/<produção>..<sha que vai ser enviado>`. Código de outra demanda ainda não
+   concluída:
+   - em andamento noutra sessão → não integrar, e esperar a vez, como abaixo;
+   - pronto, com a demanda parada só à espera da publicação → vai junto, e o relatório diz;
+   - inacabado e parado, ou que o usuário mandou segurar → não enviar à produção: a publicação vira
+     pendência.
+
+   Commit que só mexe no registro de demandas (uma spec nova, por exemplo) não segura nada.
+2. **Trazer a branch de trabalho remota antes de integrar.** Se veio commit novo, refazer o cuidado 1 e
+   repetir os checks e a Verificação da spec com ele dentro, antes do push.
+3. **Conferir que a última publicação deu certo**, quando o projeto tem CI:
+   `gh run list -b <produção> -L 1 --json conclusion -q '.[0].conclusion'`, e o job de deploy. Se falhou,
+   não publicar por cima: a publicação vira pendência. Não vale quando esta demanda é o conserto da
+   falha, nem quando a falha é dela própria, que segue a lista de parar.
+4. **Enviar à produção o próprio commit**, `git push origin <sha>:<produção>`, e não a ponta da branch,
+   que pode ter recebido código de outra sessão. Push recusado se resolve sem forçar: refazer os cuidados
+   1 e 2; se quem recusou foi a produção, ela tem commit que a branch de trabalho não tem, e antes vem
+   `git merge origin/<produção>`, com os checks de novo.
+
+**Em worktree**, a branch de trabalho está em uso no checkout principal, e o git não a abre de novo:
+trazer a remota por `git fetch && git merge origin/<trabalho>` e enviar por
+`git push origin HEAD:<trabalho>`.
 
 Script de dados em produção roda antes em modo de ensaio, quando ele tem um. Projeto sem deploy
 termina no push com o CI verde; sem CI, no push.
+
+### Esperar a vez
+
+Uma publicação por vez. A sessão espera em dois casos:
+
+- **a spec tem `depois de`** na linha `Processo`, e a demanda apontada ainda não está concluída na
+  branch de produção;
+- **outra sessão está publicando:** há código dela na branch de trabalho e não na de produção, ou
+  execução em andamento na de produção
+  (`gh run list -b <produção> --json status --jq 'map(select(.status != "completed")) | length'`
+  diferente de 0).
+
+Enquanto espera, o código fica **numa branch própria**, com commit e push nela, e nada vai à branch de
+trabalho nem à de produção. O comando:
+
+```bash
+for i in $(seq 28); do
+  git fetch -q && git cat-file -e origin/<produção>:docs/projeto/concluidas/<nome>.md 2>/dev/null && { echo concluída; break; }
+  sleep 60
+done
+```
+
+No Claude Code, rodá-lo com a ferramenta `Monitor` e `timeout_ms` em 1800000: a sessão em segundo plano
+com um monitor conta como ocupada, e com um comando comum pode ser desligada depois de uma hora. No
+`claude -p`, que corta o monitor em 10 minutos, ou sem essa ferramenta, usar comando em segundo plano com
+o `timeout` no mesmo valor. No modo issue, a condição é
+`[ "$(gh issue view <n> --json state,stateReason -q '.state+" "+.stateReason')" = "CLOSED COMPLETED" ]`.
+Para a execução em andamento, é o `gh run list` acima dar 0.
+
+- **Terminou sem `concluída`:** rodar de novo, até doze vezes, cerca de seis horas. Depois disso,
+  fechamento parcial, com a publicação nas pendências.
+- **Concluída:** esperar também a execução em andamento na produção. No modo issue, conferir que o código
+  da outra chegou lá: `git merge-base --is-ancestor <último commit do relatório dela> origin/<produção>`.
+- **Então** `git merge origin/<produção>` na branch própria, checks e Verificação da spec de novo, e
+  publicar, com os quatro cuidados.
 
 ## Esperas e restos
 

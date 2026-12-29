@@ -26,7 +26,9 @@ Desligada: esta skill vale como está escrita.
 
 Ler o que a demanda toca no repositório — o intent, se existe, e o código, os docs, os ADRs
 (`docs/adr/`) e os commits recentes da área —, **se ainda não tiver lido nesta sessão**. O que se descobre lendo não é
-pergunta: fato do repositório é trabalho do agente; decisão é do usuário.
+pergunta: fato do repositório é trabalho do agente; decisão é do usuário. Ler também as outras specs
+abertas, pela receita da mídia: se esta só fica correta depois de uma delas, a dependência vai para o
+campo `depois de` da linha `Processo`.
 
 **Invocado sem conversa anterior, conferir o caminho da entrevista.** Lido o que a demanda toca, se
 o critério da regra da entrevista no `CLAUDE.md` apontar com clareza para `brainstorming` ou
@@ -114,6 +116,8 @@ Sem mídia declarada e sem `docs/projeto/`, perguntar onde gravar em vez de inve
    mais a sugestão de caminho: um dos instalados (`aicf-direto`, `aicf-plan`, ou a skill de outra
    coleção), com o motivo numa frase:
    `Processo — entrevista: criar-spec · implementação: a definir · sugestão: aicf-direto (toca dois arquivos, sem decisão de abordagem)`.
+   Se esta demanda não pode ser publicada antes de outra que está aberta, a linha termina com
+   `· depois de: <a outra>`, na forma da receita da mídia; sem dependência, o campo não existe.
    O critério para sugerir está em
    [`../implementar-spec/caminhos.md`](../implementar-spec/caminhos.md): ler antes de gravar a
    sugestão. Quem decide é o `/aicf:implementar-spec`, inclusive quando a implementação emenda
@@ -133,3 +137,8 @@ Sem mídia declarada e sem `docs/projeto/`, perguntar onde gravar em vez de inve
    Com a autonomia ligada, a demanda pequena emenda sem perguntar, pelo `/aicf:implementar-spec`; as
    outras terminam com o comando da sessão seguinte: `/aicf:implementar-spec <spec>`, ou, com a
    sugestão `to-tickets`, a primeira abertura do [`matt.md`](../implementar-spec/matt.md).
+5. **O pedido que abriu a sessão diz a quem avisar** (uma sessão central, por exemplo) → fazer commit e
+   push do que esta sessão gravou, sem a autonomia só depois da revisão do usuário, e mandar **uma**
+   mensagem com o caminho da spec, ou o número da issue (`SendMessage` no Claude Code). Se falhar, dizer
+   e não insistir: a spec está no repositório. A sessão termina aí, sem emendar a implementação do passo
+   4, porque quem foi avisado é que a abre.
