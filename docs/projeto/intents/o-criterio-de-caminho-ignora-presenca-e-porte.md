@@ -10,6 +10,13 @@ umas das outras. Não pergunta se o usuário vai acompanhar a implementação
 privado que consome estas skills, a análise de um mês de demandas mostrou que, na prática, a
 escolha passou por essas três coisas. Decidido: o critério passa a considerá-las.
 
+**Resolvido na `0.46.0`**, pela demanda [a autonomia depende de um prompt escrito à
+mão](../concluidas/a-autonomia-depende-de-um-prompt-escrito-a-mao.md): a presença do usuário, que
+virou a linha `**Autonomia:**` do `CLAUDE.md`, e os restos da execução autônoma, na seção "Esperas e
+restos" do [`autonomia.md`](../../../skills/implementar-spec/autonomia.md). Sobra o porte: o número, o
+plan mode com fatias delegadas e os itens abaixo que não tratam desses dois assuntos. As medições
+"→ 0" desta página são de antes da `0.46.0`.
+
 ## O que já se sabe
 
 Números de um mês num projeto privado que consome estas skills: 58 demandas concluídas, 535
@@ -73,9 +80,6 @@ prova.
 
 ## Em aberto para a entrevista
 
-- **Como a presença entra no critério:** pergunta explícita no `criar-spec`, no `implementar-spec`
-  ou nos dois; ou leitura do prompt ("autônomo", "vou dormir"). E o que muda em cada caminho com o
-  usuário ausente.
 - **Número de porte no `caminhos.md`** (~15 arquivos para o direto, ~30 para o plan mode num
   contexto) ou critério qualitativo. Número envelhece com o modelo e a janela de contexto.
 - **O plan mode com fatias delegadas:** variante nomeada do `aicf-plan`, valor novo na linha
@@ -86,6 +90,4 @@ prova.
   integração): no `matt.md`, na proposta de fatias do `/to-tickets` ou no tracker.
 - **A leitura do mecanismo no `criar-spec`:** explorador antes de escrever, ou sugestão do
   `grill-with-docs` quando a demanda é transversal.
-- **O resto em segundo plano:** passo do `fechar-demanda`, regra do template do `CLAUDE.md`, ou
-  demanda própria.
 - **Escopo:** tudo numa demanda ou dividido entre `caminhos.md`, `criar-spec` e `fechar-demanda`.

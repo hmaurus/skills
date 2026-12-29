@@ -14,6 +14,12 @@ Num projeto privado que consome estas skills, depois de uma entrevista longa pel
 `grill-with-docs`, o usuário pediu que o fatiamento e o registro fossem feitos ainda na sessão da
 entrevista, para a sessão nova ir direto ao `/implement-spec`. Decidido registrar a mudança.
 
+**O que a `0.46.0` já mudou**, pela demanda [a autonomia depende de um prompt escrito à
+mão](../concluidas/a-autonomia-depende-de-um-prompt-escrito-a-mao.md): com a autonomia ligada, o
+`criar-spec` alinha o tracker em qualquer entrevista com a sugestão `to-tickets` e entrega a abertura
+da sessão que fatia, e os tickets vão em commit e push. O que segue vale para quem está presente e
+quer fatiar na sessão da entrevista.
+
 ## O que já se sabe
 
 - **O `criar-spec` já faz metade:** ele roda o "Alinhar o tracker do Matt" ao fim da entrevista

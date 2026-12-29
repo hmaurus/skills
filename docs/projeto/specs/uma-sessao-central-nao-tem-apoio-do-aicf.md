@@ -1,8 +1,8 @@
 # Uma sessão central não tem apoio do aicf
 
-Processo — entrevista: criar-spec · implementação: a definir · sugestão: aicf-direto (texto em cerca de dez arquivos, com o desenho todo decidido aqui) · depois de: [a autonomia depende de um prompt escrito à mão](../specs/a-autonomia-depende-de-um-prompt-escrito-a-mao.md)
+Processo — entrevista: criar-spec · implementação: a definir · sugestão: aicf-direto (texto em cerca de dez arquivos, com o desenho todo decidido aqui) · depois de: [a autonomia depende de um prompt escrito à mão](../concluidas/a-autonomia-depende-de-um-prompt-escrito-a-mao.md)
 
-**Ordem:** começa depois que a spec da autonomia estiver em `concluidas/`. **Não andam em paralelo:** as duas
+**Ordem:** a spec da autonomia, que vinha antes, está em `concluidas/` desde a `0.46.0`. **Não andam em paralelo:** as duas
 editam `criar-spec`, `implementar-spec`, `fechar-demanda`, `ajuda` e o README, e esta aponta para o
 `skills/implementar-spec/autonomia.md`, que aquela cria.
 

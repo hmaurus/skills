@@ -1,6 +1,6 @@
 # A autonomia depende de um prompt escrito à mão
 
-Processo — entrevista: criar-spec · implementação: a definir · sugestão: aicf-direto (texto em cerca de doze arquivos, com o desenho todo decidido aqui)
+Processo — entrevista: criar-spec · implementação: aicf-direto
 
 **Ordem:** esta vem primeiro. A spec [uma sessão central não tem apoio do
 aicf](../specs/uma-sessao-central-nao-tem-apoio-do-aicf.md) usa o contrato definido aqui e mexe nos mesmos
@@ -206,3 +206,73 @@ O agente decidiu, sem perguntar:
 
 A pergunta única das exceções e a gravação sem revisão dependem de entrevista com o usuário. Encerra na primeira
 `/aicf:criar-spec` real, em sessão nova na `0.46.0`, num projeto sem a seção.
+
+## Relatório de implementação (2026-12-29)
+
+- **Status** — concluído. O CI do commit de código passou
+  (`gh run view 52474818630 --json conclusion -q .conclusion` → `success`). Os itens 6 e 7 da
+  Verificação (release e linha no `CLAUDE.md` global) vêm depois deste commit, por natureza: a release
+  aponta para ele, e a linha só entra com a versão instalada. Encerram com os comandos que a própria
+  Verificação traz.
+- **Arquivos alterados**
+  - `skills/implementar-spec/autonomia.md` (novo): o contrato;
+  - `skills/implementar-spec/caminhos.md` e `matt.md`: o caminho pelo tamanho e as duas aberturas de
+    sessão;
+  - `skills/criar-spec/SKILL.md`, `skills/implementar-spec/SKILL.md`, `skills/fechar-demanda/SKILL.md`:
+    a condição que manda ler o contrato e o desvio de cada passo;
+  - `skills/midia/arquivo.md`, `skills/midia/issues.md`, `skills/ajuda/SKILL.md`, o template do
+    `CLAUDE.md`, `.claude/CLAUDE.md`, `GLOSSARY.md`, os dois READMEs, `plugin.json` e `CHANGELOG.md`.
+- **Commits** — `56bc11b` feat(autonomia): 0.46.0 — uma linha do CLAUDE.md desliga as perguntas da
+  implementação.
+- **Validação**
+  - `./scripts/check.sh` → `Tudo verde.`, com a `0.46.0` no topo do changelog;
+  - item 2: `grep -l 'autonomia.md' skills/*/SKILL.md skills/implementar-spec/*.md` lista os cinco
+    arquivos pedidos e o `ajuda`; item 3: → 0;
+  - itens 4 e 5, em cinco sessões `claude -p` com `--plugin-dir` neste checkout, num projeto
+    descartável com remoto local; o "Base directory" das skills do aicf foi sempre o do checkout:
+
+    | Cenário | Resultado |
+    | --- | --- |
+    | Ligada, `main` só | sem pergunta; publicada e em `concluidas/` na `main` do remoto; `aicf-direto` no lugar do `aicf-plan` sugerido; a dúvida anotada nos dois itens do relatório |
+    | Ligada, `develop` e `main` | o mesmo, com a demanda concluída também na `main` |
+    | Ligada, com commit de outra demanda inacabada na `develop` | não publica; fechamento parcial, com a publicação nas pendências |
+    | Desligada, antes e depois das correções da revisão | nada alterado; pergunta o caminho e a dúvida |
+
+    O segundo, o terceiro e a repetição do desligado rodaram com o texto que foi publicado; o primeiro,
+    com o anterior à revisão;
+  - revisão por um subagente que não viu a implementação: 18 achados. Dezesseis foram corrigidos por
+    inteiro. O 6 (demanda grande com o Matt instalado espera alguém abrir as sessões) é decisão desta
+    spec, e virou aviso nos READMEs. No 18, o preâmbulo das três skills foi encurtado, sem chegar às
+    duas linhas sugeridas.
+- **Escopo efetivo** — a revisão mostrou lacunas na própria spec, e o contrato foi além dela:
+  - antes de publicar, olhar o que vai junto; com commit de outra demanda inacabada, não enviar;
+  - o fechamento parcial não chega à branch de produção, e o `aicf-direto` em partes roda numa branch
+    própria até a última;
+  - a segunda abertura do Matt manda ler também o `autonomia.md`: sem isso, aquela sessão só veria os
+    seis casos de parar depois do código pronto;
+  - o `fechar-demanda` roda a Verificação da spec quando nenhum passo anterior a rodou, com autonomia
+    ou sem;
+  - o `README.en.md` acompanhou o `README.md`.
+- **Lições** — a condição copiada para o `CLAUDE.md` de cada projeto não pode parecer a própria linha
+  ligada. A ressalva cita o valor entre parênteses, e o teste desligado cobre isso.
+- **Decisões tomadas sem o usuário**
+  - "Pergunte antes de publicar" segura só a publicação. A spec dizia "desliga ali", que se lia também
+    como desligar tudo.
+  - A autonomia vale para demanda com spec. Tarefa sem spec não ganha autorização para publicar: a
+    linha global alcança todos os projetos, e a spec é onde o usuário decidiu.
+  - Commit alheio inacabado vira pendência, em vez de o agente separar os commits por conta própria.
+  - Qual spec implementar continua sendo pergunta quando o pedido não diz e há mais de uma aberta.
+- **Pendências do usuário**
+  - A pergunta única das exceções e a gravação da spec sem revisão só se provam com ele: encerram na
+    primeira `/aicf:criar-spec` em sessão nova na `0.46.0`, num projeto sem a seção
+    `### Execução autônoma`.
+  - A abertura com o `/implement-spec` não foi testada: encerra na primeira demanda grande que passar
+    por ela.
+  - O `agy plugin validate` não rodou: o `agy` não está instalado nesta máquina.
+  - Se quiser a autonomia no Escopo do `PRD.md`, `/aicf:prd`.
+- **Saída do ritual** — o [ADR 0011](../../adr/0011-a-autonomia-e-uma-linha-do-claude-md.md), o termo
+  **Autonomia** no [`GLOSSARY.md`](../../../GLOSSARY.md) e a regra "O agente testa skill sozinho com
+  uma sessão à parte" no [`.claude/CLAUDE.md`](../../../.claude/CLAUDE.md). Duas intents ajustadas: [o
+  critério de caminho ignora a presença do usuário e o
+  porte](../intents/o-criterio-de-caminho-ignora-presenca-e-porte.md), que perdeu a parte resolvida
+  aqui, e [o `/to-tickets` espera a sessão seguinte](../intents/o-to-tickets-espera-a-sessao-seguinte.md).
