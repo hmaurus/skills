@@ -189,6 +189,27 @@ deixa uma implementação rodando sozinha grava a autorização uma vez, sem esc
 - **A segunda refez muito trabalho** ao atualizar a partir da primeira?
 - **A sessão sobreviveu à espera,** ou foi desligada por ficar ociosa?
 
+**Resultado (2026-12-29): deu certo.** As duas specs foram à produção em menos de duas horas e meia, sem
+pergunta ao usuário no caminho.
+
+- **A ordem segurou.** A segunda terminou o código, esperou a primeira em `concluidas/` na branch de
+  produção e só então enviou. Publicou depois do deploy verde da primeira.
+- **Nenhuma parou à toa.** O CI da primeira reprovou por um teste intermitente alheio à demanda: ela
+  viu o motivo, repetiu uma vez e seguiu. O que ficou para o usuário veio no relatório.
+- **A segunda refez os checks, não o código.** Adiantou o rebase quando a primeira chegou à `develop`,
+  sem enviar, e repetiu os checks e o e2e inteiro sobre a base final enquanto esperava.
+- **As sessões sobreviveram à espera,** com um comando em segundo plano que vigiava o repositório.
+- **As duas também se falaram direto:** a primeira avisou a segunda de que o caminho estava livre. A
+  central não precisou intermediar.
+- **O que custou:** duas suítes na mesma máquina estouraram o tempo de testes de tela, mesmo com a
+  trava. O CI passou limpo.
+- **O que sobrou para a central:** atualizar o checkout principal e remover a worktree, que a sessão
+  isolada não consegue fazer. O processo precisa desse passo no fim.
+- **Aprovação repassada não vale.** Noutro projeto, no mesmo dia, uma sessão parou para pedir algo que
+  era do usuário; ele respondeu à central, a central repassou, e a sessão recusou e pediu a resposta
+  dele ali dentro. O que a spec ou o pedido inicial já autoriza não passa por isso: mais um motivo
+  para a entrevista esgotar as autorizações.
+
 O que a prática já mostrou, antes do teste:
 
 - Central em `bypassPermissions` e sessão em `dontAsk` não se falam: a mensagem fica retida e expira.
@@ -224,7 +245,8 @@ Em 2026-12-29 o usuário respondeu às perguntas 2 e 6: "por default, se eu não
 de implementação serão sempre com autonomia até deploy aicf-direto ou to-tickets + implement-spec".
 No mesmo dia respondeu à 3. As outras cinco seguem abertas.
 
-1. **O teste serviu?** Com o resultado das duas implementações, seguir, ajustar ou parar.
+1. **O teste serviu?** Deu certo ([resultado](#o-que-o-teste-decide)), e o usuário já tinha dito que,
+   nesse caso, o método entra no aicf. Falta só ele confirmar o que ajustar.
 2. **A aprovação vale até onde, por padrão?** _Respondida em 2026-12-29:_ até a produção, sem
    perguntar a cada spec. O usuário diz quando quiser diferente. **Falta decidir** onde esse padrão
    fica escrito, já que é a escolha deste usuário e não a de todo mundo que instala o aicf: a área do
