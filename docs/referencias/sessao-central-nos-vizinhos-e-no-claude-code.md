@@ -3,7 +3,7 @@
 O que já existe para trabalhar com uma **sessão central**: uma conversa que fica aberta com o
 usuário, abre outras sessões para entrevistar e implementar, acompanha e relata. Lido em fonte
 primária: código e skills dos repositórios, e a documentação e o changelog do Claude Code. Serve à
-intent [uma sessão central não tem apoio do aicf](../projeto/intents/uma-sessao-central-nao-tem-apoio-do-aicf.md).
+spec [uma sessão central não tem apoio do aicf](../projeto/specs/uma-sessao-central-nao-tem-apoio-do-aicf.md).
 
 Nenhuma ferramenta dos vizinhos foi instalada nem executada: o que está aqui é o que as skills, os
 prompts e a documentação deles dizem. O que foi testado no Claude Code está marcado como testado.
@@ -94,8 +94,12 @@ O que esses limites mudam no processo:
 - Parada com `claude stop`, a sessão não recebeu a mensagem seguinte, e quem mandou viu o erro
   (`HTTP 409`, "is not active"). A mensagem não fica guardada para depois.
 
-**Não testado:** se a inscrição sobrevive ao `/clear` de quem pediu (a documentação não diz), e se
-um comando que só o usuário digita, passado como texto inicial do `claude --bg`, roda.
+- Um comando que só o usuário digita (`disable-model-invocation: true`), passado como texto inicial do
+  `claude --bg`, roda: `claude --bg --name teste -- "/aicf:ajuda"`. O mesmo vale para o `claude -p`, em que o
+  `/to-tickets` do Matt, com a ordem de aceitar a própria divisão, publicou os tickets sem esperar aprovação e
+  sem fazer commit deles.
+
+**Não testado:** se a inscrição sobrevive ao `/clear` de quem pediu (a documentação não diz).
 
 ## O que os vizinhos fazem
 
