@@ -3,7 +3,7 @@
 Processo — entrevista: criar-spec · implementação: aicf-direto
 
 **Ordem:** esta vem primeiro. A spec [uma sessão central não tem apoio do
-aicf](../specs/uma-sessao-central-nao-tem-apoio-do-aicf.md) usa o contrato definido aqui e mexe nos mesmos
+aicf](../concluidas/uma-sessao-central-nao-tem-apoio-do-aicf.md) usa o contrato definido aqui e mexe nos mesmos
 arquivos de skill, então as duas vão **em sequência, nunca em paralelo**.
 
 ## Problema

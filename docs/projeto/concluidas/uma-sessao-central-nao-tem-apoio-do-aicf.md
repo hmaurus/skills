@@ -1,6 +1,6 @@
 # Uma sessão central não tem apoio do aicf
 
-Processo — entrevista: criar-spec · implementação: a definir · sugestão: aicf-direto (texto em cerca de dez arquivos, com o desenho todo decidido aqui) · depois de: [a autonomia depende de um prompt escrito à mão](../concluidas/a-autonomia-depende-de-um-prompt-escrito-a-mao.md)
+Processo — entrevista: criar-spec · implementação: aicf-direto
 
 **Ordem:** a spec da autonomia, que vinha antes, está em `concluidas/` desde a `0.46.0`. **Não andam em paralelo:** as duas
 editam `criar-spec`, `implementar-spec`, `fechar-demanda`, `ajuda` e o README, e esta aponta para o
@@ -178,3 +178,75 @@ O agente decidiu, sem perguntar:
 
 O ciclo inteiro com uma central (entrevista, aviso, implementação, conferência e limpeza) depende do usuário.
 Encerra na primeira demanda que ele pedir à central com a `0.47.0` instalada e as sessões reiniciadas.
+
+## Relatório de implementação (2026-12-29)
+
+- **Status** — concluído. O CI do commit de código passou
+  (`gh run view 52477989406 --json conclusion -q .conclusion` → `success`). A release, item 5 da
+  Verificação, vem depois deste commit, porque aponta para ele: encerra com `gh release list --limit 1`
+  em `v0.47.0`.
+- **Arquivos alterados**
+  - `skills/implementar-spec/central.md` (novo): o método;
+  - `skills/implementar-spec/autonomia.md`: "Esperar a vez" e os quatro cuidados de publicar;
+  - `skills/implementar-spec/SKILL.md`, `criar-spec`, `fechar-demanda`, `proxima-demanda` e as duas
+    receitas de `midia/`: o campo `depois de`, o aviso da entrevista e o que já está em andamento;
+  - `skills/ajuda/SKILL.md`, os dois READMEs, `GLOSSARY.md` (**Central**), `plugin.json` e
+    `CHANGELOG.md`.
+- **Commits** — `3fcc943` feat(central): 0.47.0 — o método da sessão central e a espera entre demandas.
+  No plugin privado, um commit no comando da central.
+- **Validação**
+  - `./scripts/check.sh` → `Tudo verde.`; `grep -l 'central.md' skills/*/SKILL.md` lista os três
+    arquivos pedidos;
+  - sete execuções de `claude -p` com `--plugin-dir` neste checkout, em projetos descartáveis com remoto
+    local; o "Base directory" das skills do aicf foi sempre o do checkout:
+
+    | Cenário | Resultado |
+    | --- | --- |
+    | `criar-spec` de uma demanda que depende de outra aberta, com quem avisar | gravou o `depois de`, fez o push, mandou uma mensagem, que chegou, e não emendou a implementação |
+    | `proxima-demanda` com as duas abertas | recomendou a que não espera, e disse que as duas não andam em paralelo |
+    | `implementar-spec` da que espera | código em branch própria, `main` do remoto intacta; entrou 32 segundos depois de a outra concluir. Repetido com o texto da revisão: 42 segundos |
+    | `develop` com código inacabado de outra demanda, parada | não publicou; fechamento parcial, com a pendência |
+    | a demanda parada, retomada depois disso | publicou, e levou junto a que estava pronta à espera dela |
+    | autonomia desligada, `depois de` pendente | perguntou, e não alterou nada |
+
+    A segunda espera começou antes de dois ajustes no `autonomia.md` (o cuidado com o deploy que falhou e
+    a recusa vinda da produção); os dois últimos cenários rodaram com o texto publicado;
+  - o comando de espera pelo `Monitor` acordou uma sessão `--bg` real; a abertura com `--worktree` e a
+    limpeza com `claude rm` também foram executadas;
+  - duas revisões por subagentes que não viram a implementação: 12 achados na primeira; a segunda achou
+    dois deles resolvidos só em parte e mais 4. Todos corrigidos.
+- **Escopo efetivo** — a revisão mostrou lacunas na spec, e o método foi além dela:
+  - a espera usa o `Monitor`, em rodadas de 30 minutos, e não um comando comum;
+  - olhar o que vai junto também **antes de integrar**, e enviar à produção o próprio commit: como estava,
+    duas sessões podiam esperar uma pela outra;
+  - não publicar por cima de deploy que falhou;
+  - o push da spec confere se não leva commit de outra sessão;
+  - no modo issue, `CLOSED` sozinho não basta: issue recusada também fecha;
+  - com `depois de` pendente, o fechamento é parcial em qualquer caminho, inclusive nos das coleções;
+  - sequência fica gravada na spec, e a segunda sessão só adianta o código quando não há conflito;
+  - demanda do `/implement-spec` fica no checkout principal;
+  - acesso a conta de terceiro se pede com o mínimo de permissões, a pedido do usuário.
+- **Lições** — a trava da worktree sobrevive alguns segundos ao `claude stop`, e o `claude rm` imediato é
+  recusado. `claude --bg` recusa pasta em que o usuário nunca aceitou a confiança, o que impede testá-lo
+  em repositório descartável.
+- **Decisões tomadas sem o usuário**
+  - O limite de seis horas de espera, e o que vem depois dele: fechamento parcial.
+  - Demanda pronta, parada só pela publicação, vai junto com a que a destrava. Sem isso, uma bloquearia a
+    outra de volta.
+  - Quem recebe o aviso da entrevista abre a implementação: a sessão avisada não emenda, para não haver
+    duas implementando a mesma spec.
+  - O comando de vigiar a sessão entrou no `central.md`, em versão curta. O script do plugin privado, que
+    trata os pedidos de permissão desta rotina, ficou lá.
+- **Pendências do usuário**
+  - O ciclo inteiro com uma central: encerra na primeira demanda que ele pedir a ela com a `0.47.0`
+    instalada e as sessões reiniciadas.
+  - Uma espera de mais de uma hora numa sessão `--bg` não foi testada: o que se sabe é o que a
+    documentação diz do monitor. Encerra na primeira espera real desse tamanho.
+  - O modo issue não foi executado de ponta a ponta: só os comandos de leitura do `gh`. Encerra no primeiro
+    projeto com issues que usar o `depois de`.
+  - O `agy plugin validate` não rodou: o `agy` não está instalado nesta máquina.
+- **Saída do ritual** — os limites descobertos foram para a [pesquisa da sessão
+  central](../../referencias/sessao-central-nos-vizinhos-e-no-claude-code.md), e o limite do teste com
+  `--bg`, para o [`.claude/CLAUDE.md`](../../../.claude/CLAUDE.md). A intent [a ordem sugerida some com a
+  sessão](../intents/a-ordem-sugerida-some-com-a-sessao.md) registra que a dependência já mora no
+  `depois de`.

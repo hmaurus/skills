@@ -3,7 +3,7 @@
 O que já existe para trabalhar com uma **sessão central**: uma conversa que fica aberta com o
 usuário, abre outras sessões para entrevistar e implementar, acompanha e relata. Lido em fonte
 primária: código e skills dos repositórios, e a documentação e o changelog do Claude Code. Serve à
-spec [uma sessão central não tem apoio do aicf](../projeto/specs/uma-sessao-central-nao-tem-apoio-do-aicf.md).
+spec [uma sessão central não tem apoio do aicf](../projeto/concluidas/uma-sessao-central-nao-tem-apoio-do-aicf.md).
 
 Nenhuma ferramenta dos vizinhos foi instalada nem executada: o que está aqui é o que as skills, os
 prompts e a documentação deles dizem. O que foi testado no Claude Code está marcado como testado.
@@ -78,6 +78,12 @@ O que esses limites mudam no processo:
   (`grep -c 'unattached for an hour or more' $D/agent-view.md` → 1). A conversa fica salva e volta
   quando alguém entra nela. Laço, monitor ou subagente rodando conta como trabalho e evita o
   desligamento.
+- **Só alguns trabalhos em segundo plano contam como ocupada:** subagente, workflow, monitor e laço. O
+  comando comum de shell não está na lista
+  (`grep -c 'A running subagent, workflow, monitor' $D/agent-view.md` → 1), e tem limite de tempo em sessão
+  desassistida: 2 horas no máximo, 10 minutos por padrão no `claude -p`. Espera longa se faz com o
+  `Monitor`, em rodadas de 30 minutos. No `claude -p` é o contrário: o monitor é que é cortado em 10
+  minutos.
 - **O `/clear` conserva o nome só quando ele foi dado** com `--name` ou `/rename`
   (`grep -c 'but not an AI-generated session title' $D/sessions.md` → 1). Uma central sem nome
   próprio perde o endereço ao ser limpa.
@@ -98,6 +104,9 @@ O que esses limites mudam no processo:
   `claude --bg`, roda: `claude --bg --name teste -- "/aicf:ajuda"`. O mesmo vale para o `claude -p`, em que o
   `/to-tickets` do Matt, com a ordem de aceitar a própria divisão, publicou os tickets sem esperar aprovação e
   sem fazer commit deles.
+
+- `claude rm` logo depois do `claude stop` pode ser recusado pela trava da worktree, porque o processo
+  ainda está terminando; segundos depois, funciona, e apaga também a worktree e a branch dela.
 
 **Não testado:** se a inscrição sobrevive ao `/clear` de quem pediu (a documentação não diz).
 

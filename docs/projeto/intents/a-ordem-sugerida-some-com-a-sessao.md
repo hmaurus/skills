@@ -37,6 +37,9 @@ registrar a mudança; a sugestão do usuário é o ponto de partida da entrevist
 - **O arquivo envelhece entre as rodadas.** No projeto, ele acumulou "conferido em …" com várias
   datas, e uma revisão do PRD mudou a meta de sucesso citada numa linha dele antes de a skill
   rodar de novo. Demanda concluída tem de sair da tabela, e quem fecha a demanda não sabe disso.
+- **A dependência entre specs já tem lugar:** desde a `0.47.0`, é o campo `depois de` da linha
+  `Processo` (`grep -rl 'depois de:' docs/projeto/specs/` lista quem espera). O arquivo da ordem lê de
+  lá, e não guarda a mesma coisa de novo.
 - **A ordem vale como insumo da própria skill:** a rodada seguinte pode partir do retrato anterior
   e dizer o que mudou de posição e por quê, em vez de remontar tudo.
 
